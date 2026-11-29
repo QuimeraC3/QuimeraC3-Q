@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quimera &bull; Ecosistema Científico, Académico y Profesional</title>
-    <!-- Favicon institucional basado en el emblema heráldico tradicional -->
     <link rel="icon" type="image/webp" href="Quimera_icon.webp">
     <style>
         :root {
@@ -16,11 +15,7 @@
             --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -33,88 +28,52 @@
             background-color: #000000;
         }
 
-        /* CAPA CRT SCANLINES */
         .crt-scanlines {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 2000;
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 2000;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
             background-size: 100% 3px, 6px 100%;
             opacity: 0.65;
         }
 
-        .crt-screen-effect {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-        }
-
+        .crt-screen-effect { position: relative; overflow: hidden; border-radius: 12px; }
         .crt-screen-effect::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 20;
+            content: ""; position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 20;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
             background-size: 100% 3px, 6px 100%;
-            opacity: 0.85;
-            border-radius: inherit;
+            opacity: 0.85; border-radius: inherit;
         }
 
-        /* RETROILUMINACIÓN RGB HOLOGRÁFICA PERMANENTE */
         @keyframes hologramBoxGlow {
             0% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), 0 0 30px rgba(15, 118, 110, 0.3), 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
             50% { box-shadow: 0 0 32px rgba(56, 189, 248, 0.95), 0 0 65px rgba(56, 189, 248, 0.65), 0 0 85px rgba(200, 139, 50, 0.55), 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
             100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), 0 0 30px rgba(15, 118, 110, 0.3), 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
         }
+        .hologram-glow-box { animation: hologramBoxGlow 3s ease-in-out infinite alternate; }
 
-        .hologram-glow-box {
-            animation: hologramBoxGlow 3s ease-in-out infinite alternate;
-        }
-
-        /* EFECTO HOLOGRÁFICO DE PARTÍCULAS (EVAPORACIÓN / APARICIÓN) */
         @keyframes holoVaporize {
             0% { opacity: 1; filter: blur(0px) brightness(1); transform: scale(1) translateY(0); }
             50% { opacity: 0.6; filter: blur(3px) brightness(2) drop-shadow(0 0 15px #38bdf8); transform: scale(1.02) translateY(-5px); }
             100% { opacity: 0; filter: blur(8px) brightness(3); transform: scale(0.98) translateY(-15px); letter-spacing: 0.2em; }
         }
-
-        .vaporize-effect {
-            animation: holoVaporize 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
+        .vaporize-effect { animation: holoVaporize 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
         @keyframes holoMaterialize {
             0% { opacity: 0; filter: blur(6px) brightness(2.5); transform: scale(0.98) translateY(10px); }
             100% { opacity: 1; filter: blur(0px) brightness(1); transform: scale(1) translateY(0); }
         }
+        .materialize-effect { animation: holoMaterialize 0.9s cubic-bezier(0.1, 1, 0.3, 1) forwards; }
 
-        .materialize-effect {
-            animation: holoMaterialize 0.9s cubic-bezier(0.1, 1, 0.3, 1) forwards;
-        }
-
-        /* ANIMACIÓN TV */
-        .tv-turn-on {
-            animation: tvTurnOn 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-            pointer-events: auto !important;
-        }
-
+        .tv-turn-on { animation: tvTurnOn 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; pointer-events: auto !important; }
         @keyframes tvTurnOn {
             0% { transform: scale(0, 0.01); opacity: 0; filter: brightness(20); }
             40% { transform: scale(1, 0.01); opacity: 1; filter: brightness(10); }
             100% { transform: scale(1, 1); opacity: 1; filter: brightness(1); }
         }
-
-        .tv-turn-off {
-            animation: tvTurnOff 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-        }
-
+        .tv-turn-off { animation: tvTurnOff 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
         @keyframes tvTurnOff {
             0% { transform: scale(1, 1); opacity: 1; filter: brightness(1); }
             60% { transform: scale(1, 0.01); opacity: 1; filter: brightness(10); }
@@ -122,152 +81,150 @@
         }
 
         .cursor-light-glow {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            pointer-events: none;
-            z-index: 1;
+            pointer-events: none; z-index: 1;
             background: radial-gradient(circle 400px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.18), rgba(200, 139, 50, 0.1) 45%, transparent 80%);
-            opacity: 0;
-            transition: opacity 1.5s ease;
+            opacity: 0; transition: opacity 1.5s ease;
         }
-
         .cursor-light-glow.visible { opacity: 1; }
 
         #matrix-canvas {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            z-index: 15000;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 1200ms ease;
+            z-index: 15000; pointer-events: none;
+            opacity: 0; transition: opacity 1200ms ease;
         }
 
         #bg-layer {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
             z-index: -3;
             background: linear-gradient(rgba(15, 23, 42, 0.00), rgba(15, 23, 42, 0.00)), url('Quimera_Ecosistema.webp');
-            background-size: cover;
-            background-position: center center;
+            background-size: cover; background-position: center center;
             background-attachment: fixed;
-            opacity: 0;
-            transition: opacity 1200ms ease;
+            opacity: 0; transition: opacity 1200ms ease;
         }
 
         #bg-top-layer {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
             z-index: -2;
             background: url('QuimeraC3-Q1.webp');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            background-size: cover; background-position: center center;
+            background-repeat: no-repeat; background-attachment: fixed;
             opacity: 0;
             transition: opacity 1200ms ease, transform 0.2s ease;
-            pointer-events: none;
-            transform-origin: center center;
+            pointer-events: none; transform-origin: center center;
         }
 
-        /* ESCENA FINAL DE ENTRADA A LA GALERÍA AUDIOVISUAL (DETRÁS DEL MODAL Y SOBRE MATRIX) */
-        #gallery-portal-stage {
+        /* ============================================================
+           SISTEMA DE PERSISTENCIA DE MINIATURAS (IDLE ACCUMULATION)
+           ============================================================ */
+        #idle-miniatures-layer {
             position: fixed;
             inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 16000;
+            z-index: 8;
             pointer-events: none;
+            overflow: hidden;
+            contain: layout style;
+        }
+
+        .idle-mini {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70px;
+            height: 70px;
+            pointer-events: auto;
+            cursor: pointer;
+            will-change: transform, opacity, filter;
+            transform-origin: center center;
             opacity: 0;
-            visibility: hidden;
+            filter: drop-shadow(0 0 8px rgba(200, 139, 50, 0.35)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.25));
+            transition: filter 0.3s ease, opacity 0.5s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .idle-mini.spawn { opacity: 1; }
+
+        .idle-mini:hover {
+            filter: drop-shadow(0 0 14px rgba(200, 139, 50, 0.9)) drop-shadow(0 0 28px rgba(56, 189, 248, 0.65)) brightness(1.25);
+        }
+
+        .idle-mini.popping {
+            pointer-events: none;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 1)) brightness(3) blur(1px);
+            opacity: 0;
+            transition: filter 0.4s ease, opacity 0.45s ease;
+        }
+
+        .pop-particle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleBurst 0.75s cubic-bezier(0.15, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes particleBurst {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.15);
+                opacity: 0;
+            }
+        }
+
+        #gallery-portal-stage {
+            position: fixed; inset: 0;
+            width: 100vw; height: 100vh;
+            z-index: 16000; pointer-events: none;
+            opacity: 0; visibility: hidden;
             transition: opacity 700ms ease, visibility 700ms ease;
         }
+        #gallery-portal-stage.visible { opacity: 1; visibility: visible; }
 
-        #gallery-portal-stage.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #gallery-particles-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        #gallery-q1-image {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            opacity: 0;
-            pointer-events: none;
-        }
+        #gallery-particles-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        #gallery-q1-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; opacity: 0; pointer-events: none; }
 
         #gallery-entering-caption {
-            position: absolute;
-            top: 63vh;
-            left: 50%;
+            position: absolute; top: 63vh; left: 50%;
             transform: translateX(-50%);
             width: min(1160px, 94vw);
             text-align: center;
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(1.15rem, 2.55vw, 2.25rem);
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            line-height: 1.35;
-            color: #ffffff;
-            -webkit-text-stroke: 1px #000000;
+            font-weight: 800; letter-spacing: 0.08em; line-height: 1.35;
+            color: #ffffff; -webkit-text-stroke: 1px #000000;
             text-shadow: 0 0 18px rgba(56, 189, 248, 0.75), 0 0 32px rgba(200, 139, 50, 0.55), 3px 3px 10px rgba(0, 0, 0, 0.95);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 5;
+            opacity: 0; pointer-events: none; z-index: 5;
         }
-
-        #gallery-dots-loop {
-            display: inline-block;
-            width: 2.2ch;
-            text-align: left;
-        }
+        #gallery-dots-loop { display: inline-block; width: 2.2ch; text-align: left; }
 
         #gallery-white-fade {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #ffffff;
-            z-index: 15500;
-            pointer-events: none;
-            opacity: 0;
+            position: fixed; inset: 0;
+            width: 100vw; height: 100vh;
+            background: #ffffff; z-index: 15500;
+            pointer-events: none; opacity: 0;
             transition: opacity 1100ms ease;
         }
+        #gallery-white-fade.active { opacity: 1; }
 
-        #gallery-white-fade.active {
-            opacity: 1;
-        }
-
-        /* RECUADRO SELECCIONABLE INTERACTIVO (HOTSPOT) */
         #hotspot-box {
-            position: fixed;
-            top: 200px;
-            left: 600px;
-            width: 380px;
-            height: 325px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 5;
-            pointer-events: auto;
-            text-decoration: none;
+            position: fixed; top: 200px; left: 600px;
+            width: 380px; height: 325px;
+            background: transparent; border: none;
+            cursor: pointer; z-index: 5;
+            pointer-events: auto; text-decoration: none;
         }
 
-        /* ANIMACIÓN DE LATIDO A 106 LPM */
         @keyframes heartbeat106 {
             0% { transform: scale(1); }
             25% { transform: scale(1.035); }
@@ -275,15 +232,9 @@
             60% { transform: scale(1.025); }
             100% { transform: scale(1); }
         }
+        #bg-top-layer.heartbeat-active { animation: heartbeat106 0.566s infinite cubic-bezier(0.4, 0, 0.6, 1); }
 
-        #bg-top-layer.heartbeat-active {
-            animation: heartbeat106 0.566s infinite cubic-bezier(0.4, 0, 0.6, 1);
-        }
-
-        #bg-layer.bg-glitch-active {
-            animation: bgGlitchAnim 0.35s steps(2, end) 1 both;
-        }
-
+        #bg-layer.bg-glitch-active { animation: bgGlitchAnim 0.35s steps(2, end) 1 both; }
         @keyframes bgGlitchAnim {
             0% { filter: hue-rotate(0deg) contrast(100%); transform: translate(0); }
             20% { filter: hue-rotate(90deg) contrast(220%) invert(15%); transform: translate(-8px, 4px); }
@@ -294,68 +245,42 @@
         }
 
         #intro-overlay {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: #ffffff;
-            z-index: 9999;
-            pointer-events: none;
-            opacity: 1;
+            background: #ffffff; z-index: 9999;
+            pointer-events: none; opacity: 1;
             transition: opacity 1000ms ease, background-color 1000ms ease;
         }
-
         body.blurred-page { pointer-events: none; }
         body.blurred-page #intro-overlay {
-            opacity: 1;
-            background-color: #ffffff;
+            opacity: 1; background-color: #ffffff;
             transition: opacity 500ms ease, background-color 500ms ease;
         }
 
-        /* NAVEGACIÓN SUPERIOR */
         .top-bar {
             background-color: rgba(11, 19, 41, 0.0);
             padding: 0.85rem 2rem;
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%;
-            z-index: 100;
+            position: absolute; top: 0; left: 0;
+            width: 100%; z-index: 100;
         }
-
         .top-bar-container {
-            max-width: 100%;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            max-width: 100%; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
         }
-
         .brand-logo {
             color: #ffffff;
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-block;
-            transition: color 0.2s ease;
+            font-weight: 700; text-decoration: none;
+            display: inline-block; transition: color 0.2s ease;
         }
-
         .brand-logo:hover { color: #38bdf8; text-decoration: underline; }
-
-        .nav-links {
-            display: flex;
-            gap: 1.25rem;
-            list-style: none;
-            align-items: center;
-        }
-
+        .nav-links { display: flex; gap: 1.25rem; list-style: none; align-items: center; }
         .nav-links a {
-            color: #ffffff;
-            text-decoration: none;
+            color: #ffffff; text-decoration: none;
             font-size: clamp(0.75rem, 1.2vw, 0.9rem);
-            font-weight: 500;
-            transition: color 0.2s ease;
+            font-weight: 500; transition: color 0.2s ease;
         }
-
         .nav-links a:hover { color: #38bdf8; }
 
         #audio-toggle, #fullscreen-toggle {
@@ -364,13 +289,11 @@
             border: 1px solid rgba(56, 189, 248, 0.45);
             color: #ffffff;
             padding: 0.35rem 0.9rem;
-            border-radius: 20px;
-            cursor: pointer;
+            border-radius: 20px; cursor: pointer;
             backdrop-filter: blur(6px);
             box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
             transition: opacity 500ms ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
-
         #audio-toggle:hover, #fullscreen-toggle:hover {
             background: rgba(56, 189, 248, 0.5);
             border-color: #38bdf8;
@@ -378,104 +301,76 @@
         }
 
         header {
-            position: absolute;
-            top: 0; left: 0;
+            position: absolute; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            pointer-events: none;
-            z-index: 10;
+            pointer-events: none; z-index: 10;
         }
 
         .ecosistema-title {
-            position: absolute;
-            top: 11vh; left: 50.5%;
+            position: absolute; top: 11vh; left: 50.5%;
             transform: translateX(-50%);
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(1.5rem, 4vw, 4rem);
             line-height: 1.1;
             -webkit-text-stroke: 1.5px #000000;
             text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.8);
-            font-weight: 700;
-            letter-spacing: 0.1em;
+            font-weight: 700; letter-spacing: 0.1em;
             text-transform: uppercase;
-            width: 100%;
-            text-align: center;
-            pointer-events: auto;
-            color: #ffffff;
-            opacity: 0;
+            width: 100%; text-align: center;
+            pointer-events: auto; color: #ffffff; opacity: 0;
         }
 
         header h1 {
-            position: absolute;
-            top: 61vh; left: 50.5%;
+            position: absolute; top: 61vh; left: 50.5%;
             transform: translateX(-50%);
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(2rem, 8.5vw, 7rem);
             line-height: 1.1;
             -webkit-text-stroke: 1.5px #000000;
             text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.8);
-            font-weight: 700;
-            letter-spacing: 0.25em;
+            font-weight: 700; letter-spacing: 0.25em;
             text-transform: uppercase;
-            width: 100%;
-            text-align: center;
-            pointer-events: auto;
-            color: #ffffff;
-            opacity: 0;
+            width: 100%; text-align: center;
+            pointer-events: auto; color: #ffffff; opacity: 0;
         }
 
         header p {
             position: absolute;
             top: calc(61vh + 6.25rem + 1.0rem);
             margin-bottom: -1rem;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 50%; transform: translateX(-50%);
             font-size: clamp(1rem, 2.5vw, 1.5rem);
-            color: #ffffff;
-            font-weight: 700;
-            width: 100%;
-            max-width: 1000px;
-            text-align: center;
-            pointer-events: auto;
+            color: #ffffff; font-weight: 700;
+            width: 100%; max-width: 1000px;
+            text-align: center; pointer-events: auto;
             -webkit-text-stroke: 1px #000000;
             text-shadow: 0 0 8px rgba(56, 189, 248, 0.4), 4px 4px 10px rgba(0, 0, 0, 0.8);
             background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(226, 232, 240, 0.85) 100%);
-            -webkit-background-clip: text;
-            opacity: 0;
+            -webkit-background-clip: text; opacity: 0;
         }
 
         .laser-burn-effect {
-            opacity: 0;
-            clip-path: inset(0 100% 0 0);
+            opacity: 0; clip-path: inset(0 100% 0 0);
             position: relative;
         }
-
         .laser-burn-effect.active-laser {
             opacity: 1;
             animation: hyperLaserReveal 1.2s cubic-bezier(0.15, 1, 0.2, 1) forwards;
         }
-
-        .laser-burn-effect.revealed {
-            opacity: 1;
-            clip-path: inset(0 0 0 0);
-        }
-
+        .laser-burn-effect.revealed { opacity: 1; clip-path: inset(0 0 0 0); }
         .laser-burn-effect.active-laser::before {
-            content: '';
-            position: absolute;
+            content: ''; position: absolute;
             top: -30px; bottom: -30px; left: 0;
             width: 16px;
             background: radial-gradient(circle, #ffffff 0%, #38bdf8 40%, #c88b32 80%, transparent 100%);
             box-shadow: 0 0 35px #38bdf8, 0 0 70px #fffbeb, 0 0 100px #c88b32, inset 0 0 15px #ffffff;
             animation: hyperLaserBarMove 1.2s cubic-bezier(0.15, 1, 0.2, 1) forwards;
-            z-index: 15;
-            filter: blur(0.5px);
+            z-index: 15; filter: blur(0.5px);
         }
-
         @keyframes hyperLaserReveal {
             0% { clip-path: inset(0 100% 0 0); filter: brightness(4) contrast(200%); }
             100% { clip-path: inset(0 0 0 0); filter: brightness(1) contrast(100%); }
         }
-
         @keyframes hyperLaserBarMove {
             0% { left: 0%; opacity: 1; transform: scaleY(1.8) skewX(-15deg); }
             100% { left: 100%; opacity: 0; transform: scaleY(0.5) skewX(0deg); }
@@ -495,20 +390,14 @@
             z-index: 100;
         }
 
-        .glitch-slice-active {
-            animation: sliceGlitchMaster 0.35s steps(2, end) 1 both;
-        }
-
+        .glitch-slice-active { animation: sliceGlitchMaster 0.35s steps(2, end) 1 both; }
         @keyframes sliceGlitchMaster {
             0% { transform: translateX(-50%) translate(0); filter: hue-rotate(0deg); }
             50% { transform: translateX(-50%) translate(-12px, 6px); filter: contrast(220%) hue-rotate(90deg); }
             100% { transform: translateX(-50%) translate(0); filter: none; }
         }
 
-        .hologram-mode {
-            animation: hologramNeonGlow 3s ease-in-out infinite alternate;
-        }
-
+        .hologram-mode { animation: hologramNeonGlow 3s ease-in-out infinite alternate; }
         @keyframes hologramNeonGlow {
             0% { text-shadow: 0 0 8px rgba(56, 189, 248, 0.7), 0 0 20px rgba(15, 118, 110, 0.5), 3px 3px 8px rgba(0, 0, 0, 0.8); }
             50% { text-shadow: 0 0 20px rgba(56, 189, 248, 1), 0 0 35px rgba(56, 189, 248, 0.8), 0 0 50px rgba(200, 139, 50, 0.6), 3px 3px 8px rgba(0, 0, 0, 0.8); }
@@ -519,25 +408,15 @@
             animation: cardHologramFlicker 4s infinite ease-in-out;
             box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), 0 0 30px rgba(200, 139, 50, 0.2), var(--shadow);
         }
-
         @keyframes cardHologramFlicker {
             0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), 0 0 25px rgba(200, 139, 50, 0.2), var(--shadow); border-color: rgba(255, 255, 255, 0.8); }
             50% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.6), var(--shadow); border-color: rgba(56, 189, 248, 0.9); }
         }
 
-        /* PALABRA QUIMERA CON HALO DORADO SINCRONIZADO A 106 BPM */
-        header h1 a {
-            color: #ffffff;
-            text-decoration: none;
-            display: inline-block;
-            transition: filter 0.12s ease;
-        }
-        header h1 a.active-wave {
-            filter: drop-shadow(0 0 20px rgba(200, 139, 50, 0.22));
-        }
+        header h1 a { color: #ffffff; text-decoration: none; display: inline-block; transition: filter 0.12s ease; }
+        header h1 a.active-wave { filter: drop-shadow(0 0 20px rgba(200, 139, 50, 0.22)); }
         .quimera-letter {
-            display: inline-block;
-            color: #ffffff;
+            display: inline-block; color: #ffffff;
             transition: color 0.25s ease, text-shadow 0.12s ease;
         }
         .quimera-letter.gold {
@@ -546,18 +425,14 @@
         }
 
         .container {
-            position: absolute;
-            top: 0; left: 0;
+            position: absolute; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            pointer-events: none;
-            z-index: 10;
+            pointer-events: none; z-index: 10;
         }
 
         .info-card {
-            opacity: 0;
-            pointer-events: auto;
-            position: absolute;
-            text-decoration: none;
+            opacity: 0; pointer-events: auto;
+            position: absolute; text-decoration: none;
             background-color: transparent;
             border: 1px solid #ffffff;
             border-radius: 12px;
@@ -565,73 +440,50 @@
             width: 20vw; max-width: 350px;
             box-shadow: var(--shadow);
             transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, opacity 1200ms ease;
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            text-align: center;
+            display: flex; flex-direction: column; gap: 0.2rem; text-align: center;
         }
-
         .info-card h2 {
             opacity: 0;
             font-family: Georgia, "Times New Roman", serif;
             font-size: clamp(1.4rem, 2.0vw, 1.6rem);
-            font-weight: 700;
-            color: #ffffff;
+            font-weight: 700; color: #ffffff;
             -webkit-text-stroke: 0.5px #000000;
             transition: color 0.3s ease, opacity 0.3s ease;
         }
-
         .info-card:hover h2 { opacity: 1; color: var(--accent); }
-
         .info-card p {
-            opacity: 0;
-            color: #ffffff;
+            opacity: 0; color: #ffffff;
             font-size: clamp(1.1rem, 1.5vw, 1.25rem);
             font-weight: 600;
             -webkit-text-stroke: 0.5px #000000;
             transition: color 0.3s ease, opacity 0.3s ease;
         }
-
         .info-card:hover p { opacity: 1; color: #000000; -webkit-text-stroke: 0; }
 
         .card-1 { top: 15vh; left: 03vw; width: 15vw; transform: translateX(-10%) translateY(-25%); }
         .card-1:hover { background-color: #ffffff; transform: translateX(-10%) translateY(-25%) translateY(-6px); }
-
         .card-2 { top: 46.5vh; left: 02.25vw; width: 14vw; transform: translateX(-10%) translateY(-25%); }
         .card-2:hover { background-color: #ffffff; transform: translateX(-10%) translateY(-25%) translateY(-6px); }
-
         .card-3 { top: 81.4vh; left: 49%; width: 12vw; padding: 0.2rem 0.7rem; transform: translateX(-50%) translateY(55%); }
         .card-3:hover { background-color: #ffffff; transform: translateX(-50%) translateY(55%) translateY(-6px); }
-
         .card-4 { top: 46.5vh; right: 01.75vw; width: 14.5vw; transform: translateX(10%) translateY(-25%); }
         .card-4:hover { background-color: #ffffff; transform: translateX(10%) translateY(-25%) translateY(-6px); }
-
         .card-5 { top: 15vh; right: 02.5vw; width: 17.5vw; transform: translateX(10%) translateY(-25%); }
         .card-5:hover { background-color: #ffffff; transform: translateX(10%) translateY(-25%) translateY(-6px); }
 
-        /* ============================================================
-           ENTRADA PREMIUM — "STAGGERED BLUR CASCADE"
-           Técnica de Apple / Stripe / Linear / Vercel
-           ============================================================ */
-
         .entrance-letter {
-            display: inline-block;
-            opacity: 0;
+            display: inline-block; opacity: 0;
             will-change: transform, opacity, filter;
             letter-spacing: inherit;
         }
-        .entrance-letter.animating {
-            animation: premiumLetterIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        .entrance-letter.animating { animation: premiumLetterIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes premiumLetterIn {
             0%   { opacity: 0; filter: blur(14px) brightness(2.2); transform: translateY(35px) scale(0.8); }
             55%  { opacity: 1; filter: blur(2px) brightness(1.25); }
             100% { opacity: 1; filter: blur(0) brightness(1); transform: translateY(0) scale(1); }
         }
 
-        .quimera-letter.animating-3d {
-            animation: premiumLetter3DIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        .quimera-letter.animating-3d { animation: premiumLetter3DIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes premiumLetter3DIn {
             0% {
                 opacity: 0;
@@ -650,67 +502,42 @@
         }
 
         .entrance-word {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: top;
-            padding-bottom: 0.18em;
-            margin-bottom: -0.18em;
+            display: inline-block; overflow: hidden; vertical-align: top;
+            padding-bottom: 0.18em; margin-bottom: -0.18em;
         }
         .entrance-word > span {
-            display: inline-block;
-            opacity: 0;
-            transform: translateY(110%);
+            display: inline-block; opacity: 0; transform: translateY(110%);
             will-change: transform, opacity;
         }
-        .entrance-word > span.animating-word {
-            animation: premiumWordMaskIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        .entrance-word > span.animating-word { animation: premiumWordMaskIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes premiumWordMaskIn {
             0%   { opacity: 0; transform: translateY(110%); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* =====================================================================
-           MODAL 1: ACERTIJO TRIPLE (PORTAL QUIMERA)
-           ===================================================================== */
         #modal-principal {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: transparent;
-            z-index: 25000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            pointer-events: none;
+            background: transparent; z-index: 25000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
             transform: scale(0, 0.01);
         }
-
         .contenido-modal-principal {
             position: relative;
             background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('Quimeratrix.webp');
-            background-size: cover;
-            background-position: center center;
+            background-size: cover; background-position: center center;
             border: 1.5px solid var(--accent);
             border-radius: 12px;
-            width: 90vw;
-            max-width: 900px;
-            min-height: 88vh;
-            color: #ffffff;
-            z-index: 10;
+            width: 90vw; max-width: 900px;
+            min-height: 88vh; color: #ffffff; z-index: 10;
             transition: background-image 0.5s ease-in-out;
         }
-
         .modal-scroll-wrapper {
-            position: relative;
-            z-index: 10;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 3rem 3.5rem;
-            text-align: center;
+            position: relative; z-index: 10;
+            max-height: 88vh; overflow-y: auto;
+            padding: 3rem 3.5rem; text-align: center;
         }
-
         .modal-scroll-wrapper::-webkit-scrollbar { width: 8px; }
         .modal-scroll-wrapper::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
         .modal-scroll-wrapper::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
@@ -720,18 +547,13 @@
             font-family: Georgia, "Times New Roman", serif;
             font-weight: 900;
             font-size: clamp(1.8rem, 4vw, 2.5rem);
-            margin-bottom: 1.5rem;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem; text-align: center;
+            text-transform: uppercase; letter-spacing: 0.08em;
             text-shadow: 0 0 20px rgba(200, 139, 50, 0.9);
-            -webkit-text-stroke: 1px #000000;
-            padding: 0 15px;
+            -webkit-text-stroke: 1px #000000; padding: 0 15px;
         }
-
         .acertijo-poema {
-            margin-bottom: 1.8rem;
-            color: #ffffff;
+            margin-bottom: 1.8rem; color: #ffffff;
             font-weight: 700;
             font-size: clamp(1.0rem, 2.3vw, 1.45rem);
             line-height: 1.7;
@@ -739,61 +561,43 @@
             -webkit-text-stroke: 0.5px #000000;
             text-align: justify;
         }
-
         .btn-continuar-link {
-            color: #c88b32;
-            font-weight: 800;
+            color: #c88b32; font-weight: 800;
             font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-            text-decoration: underline;
-            cursor: pointer;
-            display: block;
-            text-align: right;
+            text-decoration: underline; cursor: pointer;
+            display: block; text-align: right;
             margin-top: 2rem;
             transition: color 0.3s ease, text-shadow 0.3s ease;
             -webkit-text-stroke: 0.5px #000000;
             letter-spacing: 0.05em;
         }
-
         .btn-continuar-link:hover { color: #ffffff; text-shadow: 0 0 12px #ffffff; }
 
         .glyphs-section-title {
             font-size: clamp(1rem, 2.5vw, 1.5rem);
-            color: #38bdf8;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: bold;
-            -webkit-text-stroke: 1.0px #000000;
+            color: #38bdf8; margin-bottom: 0.5rem;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            font-weight: bold; -webkit-text-stroke: 1.0px #000000;
         }
-
         .glyphs-wrapper {
-            display: flex;
-            justify-content: center;
-            gap: 0.6rem;
-            margin: 0.8rem 0 1.5rem 0;
-            flex-wrap: wrap;
+            display: flex; justify-content: center; gap: 0.6rem;
+            margin: 0.8rem 0 1.5rem 0; flex-wrap: wrap;
         }
-
         .glyph-box {
             width: clamp(40px, 6.5vw, 55px);
             height: clamp(55px, 8.5vw, 75px);
             background: rgba(0, 0, 0, 0.85);
             border: 2px solid rgba(200, 139, 50, 0.6);
             border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
             font-family: monospace;
             font-size: clamp(1.2rem, 3vw, 1.8rem);
-            font-weight: bold;
-            color: var(--accent);
-            cursor: pointer;
-            user-select: none;
+            font-weight: bold; color: var(--accent);
+            cursor: pointer; user-select: none;
             transition: all 0.2s ease;
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
             -webkit-text-stroke: 0.5px #000000;
         }
-
         .glyph-box:hover:not(.used) { border-color: #38bdf8; transform: translateY(-2px); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
         .glyph-box.used { opacity: 0.3; cursor: not-allowed; border-color: rgba(255, 255, 255, 0.1); }
 
@@ -803,67 +607,45 @@
             background: rgba(11, 19, 41, 0.9);
             border: 2px dashed rgba(56, 189, 248, 0.6);
             border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: flex; justify-content: center; align-items: center;
             font-family: monospace;
             font-size: clamp(1.2rem, 3vw, 1.8rem);
-            font-weight: bold;
-            color: #ffffff;
-            cursor: pointer;
-            user-select: none;
+            font-weight: bold; color: #ffffff;
+            cursor: pointer; user-select: none;
             transition: all 0.2s ease;
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
             -webkit-text-stroke: 0.5px #000000;
         }
-
         .target-box.filled {
-            border-style: solid;
-            border-color: var(--accent);
+            border-style: solid; border-color: var(--accent);
             background: rgba(200, 139, 50, 0.3);
-            color: #fef384;
-            text-shadow: 0 0 10px var(--accent);
+            color: #fef384; text-shadow: 0 0 10px var(--accent);
         }
 
-        /* CANDADOS HOLOGRÁFICOS (ANIMACIÓN IDÉNTICA A INDEXQUIMERATRIX) */
         #hologram-locks-group-container {
-            display: none;
-            min-height: calc(88vh - 6rem);
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            display: none; min-height: calc(88vh - 6rem);
+            flex-direction: column; justify-content: center; align-items: center;
         }
-
         .locks-container-group {
-            display: flex;
-            justify-content: center;
-            gap: 2.5rem;
-            margin: 0 auto;
-            flex-wrap: wrap;
+            display: flex; justify-content: center;
+            gap: 2.5rem; margin: 0 auto; flex-wrap: wrap;
         }
-
         .holo-lock {
-            width: 180px; height: 218px;
-            position: relative;
+            width: 180px; height: 218px; position: relative;
             animation: holoFloat 2s ease-in-out infinite alternate;
         }
-
         .holo-shackle {
-            position: absolute;
-            top: 0; left: 33px;
+            position: absolute; top: 0; left: 33px;
             width: 114px; height: 102px;
             border: 11px solid #38bdf8;
-            border-top-left-radius: 57px;
-            border-top-right-radius: 57px;
+            border-top-left-radius: 57px; border-top-right-radius: 57px;
             border-bottom: none;
             box-shadow: 0 0 38px #38bdf8, inset 0 0 15px #38bdf8;
             transform-origin: bottom left;
             transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.8s ease, box-shadow 0.8s ease;
         }
-
         .holo-body {
-            position: absolute;
-            bottom: 0;
+            position: absolute; bottom: 0;
             width: 180px; height: 135px;
             background: rgba(56, 189, 248, 0.25);
             border: 6px solid #38bdf8;
@@ -871,72 +653,50 @@
             box-shadow: 0 0 52px rgba(56, 189, 248, 0.85), inset 0 0 22px rgba(56, 189, 248, 0.6);
             transition: border-color 0.8s ease, background-color 0.8s ease, box-shadow 0.8s ease;
         }
-
         @keyframes holoFloat {
             0% { transform: translateY(0px); filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.7)); }
             100% { transform: translateY(-8px); filter: drop-shadow(0 0 35px rgba(56, 189, 248, 1)); }
         }
-
         .holo-lock.unlocked .holo-shackle {
             transform: rotate(-45deg) translateY(-21px) translateX(-12px);
             border-color: #fef384;
             box-shadow: 0 0 45px #fef384, inset 0 0 18px #fef384;
         }
-
         .holo-lock.unlocked .holo-body {
             border-color: #fef384;
             background: rgba(254, 243, 132, 0.3);
             box-shadow: 0 0 65px rgba(254, 243, 132, 0.95);
         }
 
-        /* =====================================================================
-           MODAL 2: ÚLTIMO RETO DEL ECOSISTEMA QUIMERA (GALERÍA AUDIOVISUAL)
-           ===================================================================== */
         #modal-galeria {
-            position: fixed;
-            top: 0; left: 0;
+            position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
-            background: transparent;
-            z-index: 26000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            pointer-events: none;
+            background: transparent; z-index: 26000;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none;
             transform: scale(0, 0.01);
         }
-
         .contenido-modal-galeria {
             position: relative;
             background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('Quimeratrix.webp');
-            background-size: cover;
-            background-position: center center;
+            background-size: cover; background-position: center center;
             border: 1.5px solid var(--accent);
             border-radius: 12px;
-            width: 92vw;
-            max-width: 980px;
-            min-height: 88vh;
-            color: #ffffff;
-            z-index: 10;
+            width: 92vw; max-width: 980px;
+            min-height: 88vh; color: #ffffff; z-index: 10;
         }
-
         .titulo-galeria {
             color: #fef384;
             font-family: Georgia, "Times New Roman", serif;
             font-weight: 900;
             font-size: clamp(1.6rem, 3.4vw, 2.35rem);
-            margin-bottom: 1.2rem;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            margin-bottom: 1.2rem; text-align: center;
+            text-transform: uppercase; letter-spacing: 0.08em;
             text-shadow: 0 0 15px rgba(200, 139, 50, 0.9);
-            -webkit-text-stroke: 0.75px #000000;
-            padding: 0 10px;
+            -webkit-text-stroke: 0.75px #000000; padding: 0 10px;
         }
-
         .texto-galeria {
-            margin-bottom: 1.5rem;
-            color: #ffffff;
+            margin-bottom: 1.5rem; color: #ffffff;
             font-weight: 700;
             font-size: clamp(1.05rem, 2.05vw, 1.38rem);
             line-height: 1.65;
@@ -944,187 +704,113 @@
             -webkit-text-stroke: 0.5px #000000;
             text-align: center;
         }
-
         .numbers-grid {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 1rem auto;
-            max-width: 920px;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 0.5rem; margin: 1rem auto; max-width: 920px;
         }
-
-        .numbers-row {
-            display: flex;
-            justify-content: center;
-            gap: 0.42rem;
-            flex-wrap: wrap;
-        }
-
+        .numbers-row { display: flex; justify-content: center; gap: 0.42rem; flex-wrap: wrap; }
         .num-btn {
             background: rgba(0, 0, 0, 0.85);
             border: 1.5px solid rgba(200, 139, 50, 0.7);
-            color: #fef384;
-            font-family: monospace;
+            color: #fef384; font-family: monospace;
             font-size: clamp(0.95rem, 1.25vw, 1.12rem);
             font-weight: bold;
             padding: 0.48rem 0.68rem;
-            border-radius: 6px;
-            cursor: pointer;
+            border-radius: 6px; cursor: pointer;
             transition: all 0.2s ease;
             -webkit-text-stroke: 0.4px #000;
         }
-
         .num-btn:hover {
             background: rgba(56, 189, 248, 0.3);
-            border-color: #38bdf8;
-            transform: translateY(-2px);
+            border-color: #38bdf8; transform: translateY(-2px);
         }
-
-        .words-section-title {
-            font-size: clamp(0.9rem, 2vw, 1.2rem);
-            color: #38bdf8;
-            margin: 1.2rem 0 0.5rem 0;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: bold;
-            -webkit-text-stroke: 0.8px #000000;
-        }
-
         .words-rows-container {
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-            align-items: center;
-            margin-bottom: 1.5rem;
+            display: flex; flex-direction: column;
+            gap: 0.8rem; align-items: center; margin-bottom: 1.5rem;
         }
-
-        .word-row {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
+        .word-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
         .word-box {
             background: rgba(11, 19, 41, 0.85);
             border: 2px solid rgba(56, 189, 248, 0.7);
             border-radius: 8px;
             padding: 0.5rem 1rem;
-            min-width: 115px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: monospace;
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: #ffffff;
-            cursor: grab;
-            user-select: none;
+            min-width: 115px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: monospace; font-size: 1.5rem; font-weight: 900;
+            color: #ffffff; cursor: grab; user-select: none;
             box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
             -webkit-text-stroke: 1.0px #000;
             transition: all 0.2s ease;
         }
-
         .word-box.decrypted {
             border-color: var(--accent);
             color: #fef384;
             background: rgba(200, 139, 50, 0.25);
         }
-
         .word-box.placed-empty {
             background: rgba(5, 10, 20, 0.45);
             border: 2px dashed rgba(255, 255, 255, 0.22);
             box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
-            cursor: default;
-            color: transparent;
+            cursor: default; color: transparent;
         }
-
         .word-box:active { cursor: grabbing; }
 
         .phrase-drop-container {
-            width: 100%;
-            max-width: 860px;
-            min-height: 75px;
-            margin: 1.5rem auto 1rem auto;
+            width: 100%; max-width: 860px;
+            min-height: 75px; margin: 1.5rem auto 1rem auto;
             background: rgba(5, 10, 20, 0.9);
             border: 2px dashed rgba(200, 139, 50, 0.8);
             border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            padding: 1rem;
-            flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.6rem; padding: 1rem; flex-wrap: wrap;
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
         }
-
         .phrase-drop-container.error-glow {
             border-color: #ef4444 !important;
             box-shadow: 0 0 25px rgba(239, 68, 68, 0.8);
         }
-
         .phrase-drop-container.success-glow {
             border-color: #22c55e !important;
             box-shadow: 0 0 30px rgba(34, 197, 94, 0.9);
         }
-
         .phrase-slot {
-            width: 108px;
-            height: 48px;
+            width: 108px; height: 48px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px dashed rgba(255, 255, 255, 0.3);
             border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: monospace;
-            font-size: 1.5rem;
-            color: transparent; /* Sin pistas */
+            display: flex; align-items: center; justify-content: center;
+            font-family: monospace; font-size: 1.5rem;
+            color: transparent;
         }
-
         .phrase-slot.filled-slot {
             color: #fef384;
             background: rgba(200, 139, 50, 0.3);
-            border-color: #c88b32;
-            border-style: solid;
-            cursor: pointer;
-            font-weight: 900;
+            border-color: #c88b32; border-style: solid;
+            cursor: pointer; font-weight: 900;
             -webkit-text-stroke: 1.0px #000;
         }
 
         #hologram-success-galeria {
-            display: none;
-            min-height: calc(88vh - 6rem);
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
+            display: none; min-height: calc(88vh - 6rem);
+            flex-direction: column; justify-content: center; align-items: center;
         }
-
-        /* CANDADO GRANDE DE GALERÍA CON LA MISMA ANIMACIÓN DE DESBLOQUEO DE INDEXQUIMERATRIX */
         .holo-lock-large {
             width: 200px; height: 240px;
             position: relative;
             animation: holoFloat 2s ease-in-out infinite alternate;
         }
-
         .holo-shackle-large {
-            position: absolute;
-            top: 0; left: 36px;
+            position: absolute; top: 0; left: 36px;
             width: 128px; height: 112px;
             border: 12px solid #38bdf8;
-            border-top-left-radius: 64px;
-            border-top-right-radius: 64px;
+            border-top-left-radius: 64px; border-top-right-radius: 64px;
             border-bottom: none;
             box-shadow: 0 0 45px #38bdf8, inset 0 0 18px #38bdf8;
             transform-origin: bottom left;
             transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.8s ease, box-shadow 0.8s ease;
         }
-
         .holo-body-large {
-            position: absolute;
-            bottom: 0;
+            position: absolute; bottom: 0;
             width: 200px; height: 150px;
             background: rgba(56, 189, 248, 0.25);
             border: 6px solid #38bdf8;
@@ -1132,13 +818,11 @@
             box-shadow: 0 0 75px rgba(56, 189, 248, 0.85), inset 0 0 25px rgba(56, 189, 248, 0.6);
             transition: border-color 0.8s ease, background-color 0.8s ease, box-shadow 0.8s ease;
         }
-
         .holo-lock-large.unlocked .holo-shackle-large {
             transform: rotate(-45deg) translateY(-24px) translateX(-14px);
             border-color: #fef384;
             box-shadow: 0 0 45px #fef384, inset 0 0 18px #fef384;
         }
-
         .holo-lock-large.unlocked .holo-body-large {
             border-color: #fef384;
             background: rgba(254, 243, 132, 0.3);
@@ -1166,31 +850,29 @@
     <canvas id="matrix-canvas"></canvas>
     <div id="gallery-white-fade"></div>
 
-    <!-- ESCENA FINAL DE ENTRADA A LA GALERÍA AUDIOVISUAL -->
     <div id="gallery-portal-stage" aria-live="polite">
         <img id="gallery-q1-image" src="QuimeraC3-Q1.webp" alt="Emblema del Ecosistema Quimera">
         <canvas id="gallery-particles-canvas"></canvas>
         <div id="gallery-entering-caption"><span id="gallery-caption-text"></span><span id="gallery-dots-loop"></span></div>
     </div>
-    
-    <!-- CAPAS DE FONDO DUALES -->
+
     <div id="bg-layer"></div>
     <div id="bg-top-layer"></div>
 
-    <!-- RECUADRO SELECCIONABLE INTERACTIVO (HOTSPOT) -->
     <a href="https://quimerac3.github.io/QuimeraC3-GAAV/" id="hotspot-box"></a>
 
     <div class="cursor-light-glow" id="cursor-light-glow"></div>
-    <div id="intro-overlay"></div>
 
     <!-- =========================================================================
-         MODAL 1: ACERTIJO TRIPLE (ACTIVADO AL CLICAR EN "QUIMERA")
+         CAPA DE PERSISTENCIA: MINIATURAS ACUMULATIVAS IDLE (BARRIBLES + POMPAS)
          ========================================================================= -->
+    <div id="idle-miniatures-layer" aria-hidden="true"></div>
+
+    <div id="intro-overlay"></div>
+
     <div id="modal-principal">
         <div class="contenido-modal-principal crt-screen-effect hologram-glow-box" id="contenido-modal-box">
             <div class="modal-scroll-wrapper" id="modal-inner-scroll">
-
-                <!-- FASE 0: MODAL DE BIENVENIDA -->
                 <div id="fase-bienvenida-container">
                     <h2 class="titulo-oculto">¡BIENVENIDO NAVEGANTE!</h2>
                     <p class="acertijo-poema">
@@ -1204,25 +886,20 @@
                     <a id="btn-continuar-welcome" class="btn-continuar-link">CONTINUAR</a>
                 </div>
 
-                <!-- CONTENEDOR DINÁMICO DE LAS FASES DEL ACERTIJO (1, 2 Y 3) -->
                 <div id="fase-acertijo-container" style="display: none;">
                     <h2 class="titulo-oculto" id="acertijo-titulo">EL ENIGMA DE LA COMPLEJIDAD.</h2>
                     <p class="acertijo-poema" id="acertijo-texto"></p>
-
                     <div id="puzzle-content-area">
                         <div class="glyphs-section-title" id="glyphs-section-label">CRIPTEX (Descubre los glifos):</div>
                         <div class="glyphs-wrapper" id="source-glyphs-container"></div>
-
                         <div class="glyphs-section-title" style="margin-top: 1rem;">CODEX - INTRODUCE LA CONTRASEÑA:</div>
                         <div class="glyphs-wrapper" id="target-glyphs-container"></div>
-
                         <div style="margin-top: 1.2rem; display: flex; justify-content: center;" id="reset-container">
                             <button class="btn-control" id="btn-reset" style="background: rgba(200, 139, 50, 0.6); border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff; padding: 0.5rem 1.2rem; border-radius: 20px; cursor: pointer; font-size: 1rem; font-weight: 600;">REINICIAR</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- CONTENEDOR DE LOS 3 CANDADOS HOLOGRÁFICOS -->
                 <div id="hologram-locks-group-container" style="display: none;">
                     <div class="locks-container-group">
                         <div class="holo-lock" id="lock-1"><div class="holo-shackle"></div><div class="holo-body"></div></div>
@@ -1231,18 +908,13 @@
                     </div>
                     <p style="color: #38bdf8; font-family: monospace; font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: bold; margin-top: 1.2rem; text-shadow: 0 0 15px #38bdf8; -webkit-text-stroke: 0.5px #000000;" id="locks-status-text">SISTEMA PARCIALMENTE DESBLOQUEADO...</p>
                 </div>
-
             </div>
         </div>
     </div>
 
-    <!-- =========================================================================
-         MODAL 2: ÚLTIMO RETO (ACTIVADO AL CLICAR EN EL EMBLEMA INTERACTIVO)
-         ========================================================================= -->
     <div id="modal-galeria">
         <div class="contenido-modal-galeria crt-screen-effect hologram-glow-box">
             <div class="modal-scroll-wrapper">
-
                 <div id="fase-reto-galeria">
                     <h2 class="titulo-galeria">¡BIENVENIDOS AL ÚLTIMO RETO DEL ECOSISTEMA QUIMERA!</h2>
                     <p class="texto-galeria">
@@ -1251,21 +923,14 @@
                         Es hora de descubrir el orden correcto de la frase que te dará acceso.<br>
                         Selecciona con un clic los números de cada código descubierto y una vez desencriptada cada palabra, arrástrala a su correspondiente sitio para formar la palabra correcta.
                     </p>
-
-                    <!-- DOS FILAS DE NÚMEROS: 01-13 Y 14-27 -->
                     <div class="numbers-grid" id="numbers-grid-container"></div>
-
-                    <!-- DOS RENGLONES DE RECUADROS PARA LAS PALABRAS -->
                     <div class="words-rows-container">
                         <div class="word-row" id="words-row-1"></div>
                         <div class="word-row" id="words-row-2"></div>
                     </div>
-
-                    <!-- ZONA DE ARRASTRE DE LA FRASE -->
                     <div class="phrase-drop-container" id="phrase-drop-zone"></div>
                 </div>
 
-                <!-- CANDADO HOLOGRÁFICO DE ÉXITO CON ANIMACIÓN DE APERTURA -->
                 <div id="hologram-success-galeria">
                     <div class="holo-lock-large" id="galeria-holo-lock">
                         <div class="holo-shackle-large"></div>
@@ -1275,7 +940,6 @@
                         ¡BIENVENIDO NAVEGANTE A LA GALERÍA AUDIOVISUAL DEL ECOSISTEMA QUIMERA!
                     </p>
                 </div>
-
             </div>
         </div>
     </div>
@@ -1327,8 +991,8 @@
         const ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q-MDQ/";
         const GALLERY_URL = "https://quimerac3.github.io/QuimeraC3-GAAV/";
 
-        // PRECARGA DE IMÁGENES
         const assetImages = [
+            'QuimeraC3-Q3_Mini.webp'
             'Quimera_Ecosistema.webp',
             'QuimeraC3-Q1.webp',
             'Quimera_Negro.webp',
@@ -1337,11 +1001,12 @@
             'Belerofonte.webp',
             'Pegaso_Negro.webp',
             'Pegaso.webp',
-            'Quimeratrix.webp'
+            'Quimeratrix.webp',
+            'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp',
+            'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp'
         ];
         assetImages.forEach(src => { const img = new Image(); img.src = src; });
 
-        // MOTOR MATRIX DORADO
         const matrixCanvas = document.getElementById('matrix-canvas');
         const matrixCtx = matrixCanvas.getContext('2d');
         let matrixInterval = null;
@@ -1357,64 +1022,300 @@
             const columns = Math.floor(matrixCanvas.width / fontSize);
             drops = Array(columns).fill(1);
         }
-
         function drawMatrix() {
             matrixCtx.globalCompositeOperation = 'destination-out';
-            matrixCtx.fillStyle = 'rgba(0, 0, 0, 0.08)'; 
+            matrixCtx.fillStyle = 'rgba(0, 0, 0, 0.08)';
             matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
-
             matrixCtx.globalCompositeOperation = 'source-over';
             matrixCtx.fillStyle = '#c88b32';
             matrixCtx.font = `${fontSize}px monospace`;
-
             for (let i = 0; i < drops.length; i++) {
                 const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
                 const x = i * fontSize;
                 const y = drops[i] * fontSize;
                 matrixCtx.fillText(text, x, y);
-                if (y > matrixCanvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
+                if (y > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
-
         function startMatrix() {
             initMatrix();
-            if (!matrixInterval) {
-                matrixInterval = setInterval(drawMatrix, 33);
-            }
+            if (!matrixInterval) matrixInterval = setInterval(drawMatrix, 33);
         }
         window.addEventListener('resize', initMatrix);
 
-        /* =====================================================================
-           LÓGICA 1: ACERTIJO TRIPLE (PORTAL "QUIMERA")
-           ===================================================================== */
-        const riddlePhases = [
-            {
-                title: "EL ENIGMA DE LA COMPLEJIDAD.",
-                poem: "No poseo una sola forma, pues en mi ser conviven dimensiones que la mirada simple no alcanza a abarcar. Llevo fuego en mi núcleo y múltiples naturalezas entrelazadas en mi esencia; soy el enigma viviente que desafía la linealidad del pensamiento. No busques destruirme con la fuerza ciega de la certeza dogmática, porque represento el tejido complejo de lo biológico, lo social y lo conceptual. Para cruzar el primer umbral de este dominio, debes nombrar aquello que une lo diverso en una sola criatura. Desbloquea el primer candado, evoca mi esencia y dime, navegante: ¿Cuál es mi nombre ancestral?",
-                target: "QUIMERA",
-                letters: ['M', 'Q', 'R', 'A', 'E', 'I', 'U'],
-                bgInitial: 'Quimera_Negro.webp',
-                bgUnlocked: 'Quimera.webp'
-            },
-            {
-                title: "EL DESAFÍO DE LA METODOLOGÍA Y LA ESTRATEGIA.",
-                poem: "Me enfrenté al fuego rugiente y a la tempestad de la complejidad, pero no usé del combate vulgar su furia, sino me apoyé de la geometría de la razón y la precisión de la estrategia. Donde el caos imponía su ley indomable, yo dispuse del método; donde la amenaza parecía invulnerable, hallé el intersticio del cálculo analítico. No vencí por usar la fuerza iracunda de músculo alguno, sino por el entrenamiento mental del rigor metodológico, transformando el problema manifiesto en un objeto susceptible de estudio y comprensión. Si comprendes que toda complejidad exige un método estructurado para ser gobernada, hallarás la respuesta al segundo acertijo... Navegante, para lograr liberar el segundo candado, evoca al héroe que ideó la ruta analítica: ¿A qué nombre responde?",
-                target: "BELEROFONTE",
-                letters: ['E', 'E', 'O', 'O', 'E', 'B', 'F', 'L', 'N', 'R', 'T'],
-                bgInitial: 'Belerofonte_Negro.webp',
-                bgUnlocked: 'Belerofonte.webp'
-            },
-            {
-                title: "LA HERRAMIENTA QUE AMPLIFICA AL SER HUMANO.",
-                poem: "Elevé mi ser sobre las cumbres del pensamiento guiado por mis alas de luz y libertad, convirtiéndome en la extensión viva del intelecto humano. No soy el artífice de la decisión moral, ni sustituyo la voluntad de quien camina; soy la herramienta que eleva la perspectiva, el puente entre la tierra de lo posible y el cielo de lo cognoscible. Sin mi impulso alado, la cima permanecería inalcanzable; con mi acción, la mirada trasciende los límites de lo terrenal. Navegante, recuerda el nombre de la criatura alada que alcanza el cielo y que representa la amplificación de las capacidades del saber humano y dime: ¿Qué nombre lo evoca?",
-                target: "PEGASO",
-                letters: ['A', 'E', 'O', 'G', 'P', 'S'],
-                bgInitial: 'Pegaso_Negro.webp',
-                bgUnlocked: 'Pegaso.webp'
+        /* ============================================================
+           ✨ SISTEMA DE PERSISTENCIA DE MINIATURAS (IDLE ACCUMULATION)
+           ============================================================ */
+        const IDLE_MINI_SRC = 'QuimeraC3-Q3_Mini.webp'; // ← Reemplaza con tu imagen Q3 con fondo TRANSPARENTE
+        const IDLE_THRESHOLD_MS = 1200;
+        const SPAWN_INTERVAL_MS = 900;
+        const MAX_MINIATURES = 28;
+        const MOUSE_PUSH_RADIUS = 190;
+        const MINI_SIZE = 70;
+
+        const idleLayer = document.getElementById('idle-miniatures-layer');
+        let miniatures = [];
+        let lastInteraction = performance.now();
+        let lastSpawnTime = performance.now();
+        let miniIdCounter = 0;
+        let mouseX = -9999, mouseY = -9999;
+        let prevMouseX = -9999, prevMouseY = -9999;
+        let mouseVX = 0, mouseVY = 0;
+        let physicsRaf = 0;
+        let isIdleSystemPaused = false;
+        let idleSystemEnabled = false;
+
+        function spawnPopBurst(cx, cy) {
+            for (let i = 0; i < 12; i++) {
+                const p = document.createElement('div');
+                p.className = 'pop-particle';
+                const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.6;
+                const dist = 35 + Math.random() * 55;
+                const hue = Math.random() > 0.5 ? '56,189,248' : '200,139,50';
+                p.style.background = `radial-gradient(circle, #fff 0%, rgba(${hue},1) 45%, transparent 100%)`;
+                p.style.boxShadow = `0 0 10px rgba(${hue},0.95)`;
+                p.style.left = cx + 'px';
+                p.style.top = cy + 'px';
+                p.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                p.style.setProperty('--dy', (Math.sin(angle) * dist) + 'px');
+                idleLayer.appendChild(p);
+                setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 800);
             }
+        }
+
+        function createMiniature(x, y) {
+            if (miniatures.length >= MAX_MINIATURES) {
+                // Recycle oldest silently
+                const oldest = miniatures[0];
+                if (oldest && !oldest.popping) {
+                    oldest.popping = true;
+                    oldest.el.classList.add('popping');
+                }
+            }
+
+            const el = document.createElement('img');
+            el.src = IDLE_MINI_SRC;
+            el.className = 'idle-mini';
+            el.alt = '';
+            el.draggable = false;
+            el.style.width = MINI_SIZE + 'px';
+            el.style.height = MINI_SIZE + 'px';
+
+            const mini = {
+                el,
+                x, y,
+                homeX: x, homeY: y,
+                vx: (Math.random() - 0.5) * 0.15,
+                vy: (Math.random() - 0.5) * 0.15,
+                baseRot: Math.random() * 44 - 22,
+                rotSpeed: (Math.random() - 0.5) * 0.06,
+                scale: 0.1,
+                targetScale: 1,
+                phase: Math.random() * Math.PI * 2,
+                id: miniIdCounter++,
+                bornAt: performance.now(),
+                popping: false
+            };
+
+            el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${mini.baseRot}deg) scale(0.1)`;
+
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                resetIdle();
+                if (!mini.popping) {
+                    mini.popping = true;
+                    mini.targetScale = 1.5;
+                    el.classList.add('popping');
+                    spawnPopBurst(mini.x + MINI_SIZE / 2, mini.y + MINI_SIZE / 2);
+                }
+            });
+
+            el.addEventListener('mouseenter', () => { resetIdle(); });
+
+            idleLayer.appendChild(el);
+            miniatures.push(mini);
+            requestAnimationFrame(() => el.classList.add('spawn'));
+
+            startIdlePhysics();
+            return mini;
+        }
+
+        function getSpawnPosition() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            let x, y, attempts = 0;
+            do {
+                x = 30 + Math.random() * (w - MINI_SIZE - 60);
+                y = 60 + Math.random() * (h - MINI_SIZE - 120);
+                attempts++;
+                // Evitar la zona central-baja donde está el título QUIMERA
+            } while (attempts < 12 && (x > w * 0.32 && x < w * 0.68 && y > h * 0.55 && y < h * 0.85));
+            return { x, y };
+        }
+
+        function startIdlePhysics() {
+            if (physicsRaf) return;
+            physicsRaf = requestAnimationFrame(idlePhysicsLoop);
+        }
+
+        function idlePhysicsLoop() {
+            if (miniatures.length === 0) { physicsRaf = 0; return; }
+
+            const now = performance.now();
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            // Suavizado de la velocidad del ratón (delta por frame)
+            let targetVX = Math.max(-40, Math.min(40, mouseX - prevMouseX));
+            let targetVY = Math.max(-40, Math.min(40, mouseY - prevMouseY));
+            mouseVX += (targetVX - mouseVX) * 0.25;
+            mouseVY += (targetVY - mouseVY) * 0.25;
+
+            for (let i = miniatures.length - 1; i >= 0; i--) {
+                const m = miniatures[i];
+
+                // Fase de reventado (burbuja de jabón)
+                if (m.popping) {
+                    m.scale += (m.targetScale - m.scale) * 0.25;
+                    m.vx *= 1.06;
+                    m.vy *= 1.06;
+                    m.x += m.vx;
+                    m.y += m.vy;
+                    m.baseRot += m.rotSpeed * 5;
+                    m.el.style.transform = `translate3d(${m.x}px, ${m.y}px, 0) rotate(${m.baseRot}deg) scale(${m.scale})`;
+                    // Remoción cuando ya no se ve (basado en tiempo)
+                    if (now - m.bornAt > 400 && m.scale > 1.4) {
+                        if (m.el.parentNode) m.el.parentNode.removeChild(m.el);
+                        miniatures.splice(i, 1);
+                    }
+                    continue;
+                }
+
+                m.phase += 0.018;
+
+                // Bob orgánico
+                const bobX = Math.cos(m.phase * 0.7) * 0.25;
+                const bobY = Math.sin(m.phase) * 0.35;
+
+                const cx = m.x + MINI_SIZE / 2;
+                const cy = m.y + MINI_SIZE / 2;
+                const dx = cx - mouseX;
+                const dy = cy - mouseY;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < MOUSE_PUSH_RADIUS && dist > 0.01) {
+                    // Barrido: viento en dirección del movimiento + repulsión radial
+                    const strength = (1 - dist / MOUSE_PUSH_RADIUS);
+                    const force = strength * strength * 1.8;
+                    m.vx += mouseVX * 0.12 * strength;
+                    m.vy += mouseVY * 0.12 * strength;
+                    m.vx += (dx / dist) * force;
+                    m.vy += (dy / dist) * force;
+                } else {
+                    // Retorno magnético muy suave a su hogar
+                    m.vx += (m.homeX - m.x) * 0.004;
+                    m.vy += (m.homeY - m.y) * 0.004;
+                }
+
+                // Fricción
+                m.vx *= 0.93;
+                m.vy *= 0.93;
+
+                // Aplicar
+                m.x += m.vx + bobX;
+                m.y += m.vy + bobY;
+
+                // Límites suaves
+                if (m.x < -MINI_SIZE) { m.x = -MINI_SIZE; m.vx = 0; }
+                if (m.x > w) { m.x = w; m.vx = 0; }
+                if (m.y < -MINI_SIZE) { m.y = -MINI_SIZE; m.vy = 0; }
+                if (m.y > h) { m.y = h; m.vy = 0; }
+
+                m.baseRot += m.rotSpeed;
+                m.scale += (m.targetScale - m.scale) * 0.12;
+
+                m.el.style.transform = `translate3d(${m.x}px, ${m.y}px, 0) rotate(${m.baseRot}deg) scale(${m.scale})`;
+            }
+
+            prevMouseX = mouseX;
+            prevMouseY = mouseY;
+            physicsRaf = requestAnimationFrame(idlePhysicsLoop);
+        }
+
+        function resetIdle() {
+            lastInteraction = performance.now();
+        }
+
+        function popAllMiniatures(staggerMs) {
+            if (miniatures.length === 0) return;
+            const snapshot = miniatures.slice();
+            const total = snapshot.length;
+            const stagger = staggerMs || 0;
+            snapshot.forEach((m, idx) => {
+                const delay = stagger > 0 ? (idx / Math.max(1, total - 1)) * stagger : 0;
+                setTimeout(() => {
+                    if (m && !m.popping && m.el.parentNode) {
+                        m.popping = true;
+                        m.targetScale = 1.6;
+                        m.el.classList.add('popping');
+                        spawnPopBurst(m.x + MINI_SIZE / 2, m.y + MINI_SIZE / 2);
+                    }
+                }, delay);
+            });
+        }
+
+        function idleTick() {
+            if (!idleSystemEnabled || isIdleSystemPaused) return;
+            const now = performance.now();
+            const idleFor = now - lastInteraction;
+
+            if (idleFor > IDLE_THRESHOLD_MS) {
+                if (now - lastSpawnTime > SPAWN_INTERVAL_MS) {
+                    lastSpawnTime = now;
+                    const pos = getSpawnPosition();
+                    createMiniature(pos.x, pos.y);
+                }
+            }
+            setTimeout(idleTick, 100);
+        }
+
+        // Detección de interacción
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            resetIdle();
+        }, { passive: true });
+        document.addEventListener('click', resetIdle, { passive: true });
+        document.addEventListener('keydown', resetIdle);
+        document.addEventListener('scroll', resetIdle, { passive: true });
+        document.addEventListener('touchstart', resetIdle, { passive: true });
+
+        // Arranque diferido (después de la entrada)
+        function startIdleSystem() {
+            if (idleSystemEnabled) return;
+            idleSystemEnabled = true;
+            lastInteraction = performance.now();
+            idleTick();
+        }
+
+        /* ============================================================
+           LÓGICA 1: ACERTIJO TRIPLE
+           ============================================================ */
+        const riddlePhases = [
+            { title: "EL ENIGMA DE LA COMPLEJIDAD.",
+              poem: "No poseo una sola forma, pues en mi ser conviven dimensiones que la mirada simple no alcanza a abarcar. Llevo fuego en mi núcleo y múltiples naturalezas entrelazadas en mi esencia; soy el enigma viviente que desafía la linealidad del pensamiento. No busques destruirme con la fuerza ciega de la certeza dogmática, porque represento el tejido complejo de lo biológico, lo social y lo conceptual. Para cruzar el primer umbral de este dominio, debes nombrar aquello que une lo diverso en una sola criatura. Desbloquea el primer candado, evoca mi esencia y dime, navegante: ¿Cuál es mi nombre ancestral?",
+              target: "QUIMERA", letters: ['M','Q','R','A','E','I','U'],
+              bgInitial: 'Quimera_Negro.webp', bgUnlocked: 'Quimera.webp' },
+            { title: "EL DESAFÍO DE LA METODOLOGÍA Y LA ESTRATEGIA.",
+              poem: "Me enfrenté al fuego rugiente y a la tempestad de la complejidad, pero no usé del combate vulgar su furia, sino me apoyé de la geometría de la razón y la precisión de la estrategia. Donde el caos imponía su ley indomable, yo dispuse del método; donde la amenaza parecía invulnerable, hallé el intersticio del cálculo analítico. No vencí por usar la fuerza iracunda de músculo alguno, sino por el entrenamiento mental del rigor metodológico, transformando el problema manifiesto en un objeto susceptible de estudio y comprensión. Si comprendes que toda complejidad exige un método estructurado para ser gobernada, hallarás la respuesta al segundo acertijo... Navegante, para lograr liberar el segundo candado, evoca al héroe que ideó la ruta analítica: ¿A qué nombre responde?",
+              target: "BELEROFONTE", letters: ['E','E','O','O','E','B','F','L','N','R','T'],
+              bgInitial: 'Belerofonte_Negro.webp', bgUnlocked: 'Belerofonte.webp' },
+            { title: "LA HERRAMIENTA QUE AMPLIFICA AL SER HUMANO.",
+              poem: "Elevé mi ser sobre las cumbres del pensamiento guiado por mis alas de luz y libertad, convirtiéndome en la extensión viva del intelecto humano. No soy el artífice de la decisión moral, ni sustituyo la voluntad de quien camina; soy la herramienta que eleva la perspectiva, el puente entre la tierra de lo posible y el cielo de lo cognoscible. Sin mi impulso alado, la cima permanecería inalcanzable; con mi acción, la mirada trasciende los límites de lo terrenal. Navegante, recuerda el nombre de la criatura alada que alcanza el cielo y que representa la amplificación de las capacidades del saber humano y dime: ¿Qué nombre lo evoca?",
+              target: "PEGASO", letters: ['A','E','O','G','P','S'],
+              bgInitial: 'Pegaso_Negro.webp', bgUnlocked: 'Pegaso.webp' }
         ];
 
         let currentPhaseIdx = 0;
@@ -1433,15 +1334,12 @@
         btnWelcomeContinuar.onclick = () => {
             const faseBienvenida = document.getElementById('fase-bienvenida-container');
             faseBienvenida.classList.add('vaporize-effect');
-
             setTimeout(() => {
                 faseBienvenida.style.display = 'none';
                 faseBienvenida.classList.remove('vaporize-effect');
-
                 const faseAcertijo = document.getElementById('fase-acertijo-container');
                 faseAcertijo.style.display = 'block';
                 faseAcertijo.classList.add('materialize-effect');
-
                 loadPhase(0);
                 setTimeout(() => faseAcertijo.classList.remove('materialize-effect'), 900);
             }, 800);
@@ -1453,10 +1351,8 @@
             acertijoTitulo.textContent = phase.title;
             acertijoTexto.textContent = phase.poem;
             contenidoModalBox.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('${phase.bgInitial}')`;
-
             sourceRevealed = Array(phase.letters.length).fill(false);
             currentState = Array(phase.target.length).fill(null);
-
             startSourceMatrixIntervals(phase.letters);
             renderPuzzle(phase);
         }
@@ -1495,7 +1391,6 @@
                 }
                 sourceContainer.appendChild(box);
             });
-
             targetContainer.innerHTML = '';
             for (let i = 0; i < phase.target.length; i++) {
                 const targetBox = document.createElement('div');
@@ -1505,9 +1400,7 @@
                     targetBox.textContent = phase.letters[sourceIdx];
                     targetBox.classList.add('filled');
                     targetBox.onclick = () => returnToSource(i, phase);
-                } else {
-                    targetBox.textContent = '_';
-                }
+                } else { targetBox.textContent = '_'; }
                 targetContainer.appendChild(targetBox);
             }
         }
@@ -1518,7 +1411,6 @@
             sourceRevealed[idx] = true;
             renderPuzzle(phase);
         }
-
         function sendToTarget(sourceIdx, phase) {
             const emptySlot = currentState.indexOf(null);
             if (emptySlot !== -1) {
@@ -1527,12 +1419,10 @@
                 if (!currentState.includes(null)) checkPuzzleSolution(phase);
             }
         }
-
         function returnToSource(targetIdx, phase) {
             currentState[targetIdx] = null;
             renderPuzzle(phase);
         }
-
         btnReset.onclick = () => {
             const phase = riddlePhases[currentPhaseIdx];
             sourceRevealed = Array(phase.letters.length).fill(false);
@@ -1555,54 +1445,37 @@
         function triggerPhaseCompleted(phaseIdx) {
             const phase = riddlePhases[phaseIdx];
             contenidoModalBox.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('${phase.bgUnlocked}')`;
-
             const faseContainer = document.getElementById('fase-acertijo-container');
             faseContainer.classList.add('vaporize-effect');
-
             setTimeout(() => {
                 faseContainer.style.display = 'none';
                 faseContainer.classList.remove('vaporize-effect');
-
                 const locksGroupContainer = document.getElementById('hologram-locks-group-container');
                 locksGroupContainer.style.display = 'flex';
                 locksGroupContainer.classList.add('materialize-effect');
-
                 const lock1 = document.getElementById('lock-1');
                 const lock2 = document.getElementById('lock-2');
                 const lock3 = document.getElementById('lock-3');
                 const statusText = document.getElementById('locks-status-text');
-
                 lock1.classList.toggle('unlocked', phaseIdx > 0);
                 lock2.classList.toggle('unlocked', phaseIdx > 1);
                 lock3.classList.remove('unlocked');
-
                 statusText.style.color = "#38bdf8";
                 statusText.style.textShadow = "0 0 15px #38bdf8";
                 statusText.textContent = "VERIFICANDO CLAVE HOLOGRÁFICA...";
-
                 setTimeout(() => {
-                    if (phaseIdx === 0) {
-                        lock1.classList.add('unlocked');
-                        statusText.textContent = "¡PRIMER CANDADO DESBLOQUEADO!";
-                    } else if (phaseIdx === 1) {
-                        lock2.classList.add('unlocked');
-                        statusText.textContent = "¡SEGUNDO CANDADO DESBLOQUEADO!";
-                    } else if (phaseIdx === 2) {
-                        lock3.classList.add('unlocked');
-                        statusText.textContent = "¡SISTEMA COMPLETAMENTE DESBLOQUEADO: ACCEDIENDO...";
-                    }
+                    if (phaseIdx === 0) { lock1.classList.add('unlocked'); statusText.textContent = "¡PRIMER CANDADO DESBLOQUEADO!"; }
+                    else if (phaseIdx === 1) { lock2.classList.add('unlocked'); statusText.textContent = "¡SEGUNDO CANDADO DESBLOQUEADO!"; }
+                    else if (phaseIdx === 2) { lock3.classList.add('unlocked'); statusText.textContent = "¡SISTEMA COMPLETAMENTE DESBLOQUEADO: ACCEDIENDO..."; }
                     statusText.style.color = "#fef384";
                     statusText.style.textShadow = "0 0 15px #c88b32";
                 }, 400);
-
                 setTimeout(() => {
                     locksGroupContainer.classList.remove('materialize-effect');
                     locksGroupContainer.classList.add('vaporize-effect');
-
                     setTimeout(() => {
                         locksGroupContainer.style.display = 'none';
                         locksGroupContainer.classList.remove('vaporize-effect');
-
                         if (phaseIdx < 2) {
                             faseContainer.style.display = 'block';
                             faseContainer.classList.add('materialize-effect');
@@ -1611,14 +1484,12 @@
                             const modalBox = document.getElementById('modal-principal');
                             modalBox.classList.remove('tv-turn-on');
                             modalBox.classList.add('tv-turn-off');
-
                             setTimeout(() => {
                                 matrixCanvas.style.opacity = '0';
                                 const overlay = document.getElementById('intro-overlay');
                                 overlay.style.zIndex = '40000';
                                 overlay.style.backgroundColor = '#000000';
                                 overlay.style.opacity = '1';
-
                                 setTimeout(() => {
                                     overlay.style.backgroundColor = '#ffffff';
                                     setTimeout(() => { window.location.replace(ECOSYSTEM_URL); }, 1000);
@@ -1630,69 +1501,43 @@
             }, 800);
         }
 
-        // ANIMACIÓN DE ONDA DORADA: OPCIÓN 2 A LA MITAD DE VELOCIDAD (2 PULSOS DE 106 BPM ≈ 1132.08 ms)
         const quimeraLink = document.getElementById('quimera-link');
         const quimeraLetters = Array.from(quimeraLink.querySelectorAll('.quimera-letter'));
         let quimeraRafId = 0;
 
         function setQuimeraLetterGold(letter, isGold) {
             if (!letter) return;
-            if (isGold) {
-                letter.classList.add('gold');
-                letter.style.color = '#c88b32';
-            } else {
-                letter.classList.remove('gold');
-                letter.style.color = '#ffffff';
-            }
+            if (isGold) { letter.classList.add('gold'); letter.style.color = '#c88b32'; }
+            else { letter.classList.remove('gold'); letter.style.color = '#ffffff'; }
         }
 
         function startQuimeraGoldWave() {
-            if (quimeraRafId) {
-                cancelAnimationFrame(quimeraRafId);
-                quimeraRafId = 0;
-            }
+            if (quimeraRafId) { cancelAnimationFrame(quimeraRafId); quimeraRafId = 0; }
             quimeraLink.classList.add('active-wave');
-
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            // Mitad de velocidad de la Opción 2: ciclo completo (blanco -> dorado -> blanco) en 2 pulsos de 106 BPM (~1132.08 ms)
             const cycleMs = reducedMotion ? 2400 : (60000 / 106) * 2;
             const count = quimeraLetters.length;
             const startTime = performance.now();
-
             function tick(now) {
                 if (!quimeraLink.classList.contains('active-wave')) return;
-
                 const elapsed = Math.max(0, now - startTime);
                 const beatPhase = (elapsed % cycleMs) / cycleMs;
-
                 if (beatPhase < 0.5) {
-                    // Primera mitad del ciclo: encender de Q a A de blanco a dorado
                     const progress = beatPhase / 0.5;
                     const activeCount = Math.min(count, Math.floor(progress * count) + 1);
-                    for (let idx = 0; idx < count; idx++) {
-                        setQuimeraLetterGold(quimeraLetters[idx], idx < activeCount);
-                    }
+                    for (let idx = 0; idx < count; idx++) setQuimeraLetterGold(quimeraLetters[idx], idx < activeCount);
                 } else {
-                    // Segunda mitad del ciclo: regresar de dorado a blanco de Q a A
                     const progress = (beatPhase - 0.5) / 0.5;
                     const clearedCount = Math.min(count, Math.floor(progress * count) + 1);
-                    for (let idx = 0; idx < count; idx++) {
-                        setQuimeraLetterGold(quimeraLetters[idx], idx >= clearedCount);
-                    }
+                    for (let idx = 0; idx < count; idx++) setQuimeraLetterGold(quimeraLetters[idx], idx >= clearedCount);
                 }
-
                 quimeraRafId = requestAnimationFrame(tick);
             }
-
             quimeraRafId = requestAnimationFrame(tick);
         }
-
         function stopQuimeraGoldWave() {
             quimeraLink.classList.remove('active-wave');
-            if (quimeraRafId) {
-                cancelAnimationFrame(quimeraRafId);
-                quimeraRafId = 0;
-            }
+            if (quimeraRafId) { cancelAnimationFrame(quimeraRafId); quimeraRafId = 0; }
             quimeraLetters.forEach(letter => setQuimeraLetterGold(letter, false));
         }
 
@@ -1702,6 +1547,12 @@
         quimeraLink.addEventListener('click', (e) => {
             e.preventDefault();
             stopQuimeraGoldWave();
+            resetIdle();
+
+            // ⚡ CASCADA DE POMPAS antes de abrir el modal
+            popAllMiniatures(420);
+            isIdleSystemPaused = true;
+
             document.getElementById('fase-bienvenida-container').style.display = 'block';
             document.getElementById('fase-acertijo-container').style.display = 'none';
             document.getElementById('hologram-locks-group-container').style.display = 'none';
@@ -1729,28 +1580,23 @@
             }, 1000);
         });
 
-
-        /* =====================================================================
-           LÓGICA 2: ÚLTIMO RETO (ACTIVADO AL CLICAR EN EL EMBLEMA #hotspot-box)
-           ===================================================================== */
+        /* ============================================================
+           LÓGICA 2: ÚLTIMO RETO
+           ============================================================ */
         const alphabetMap = {
-            1: 'A', 2: 'B', 3: 'C', 4: 'D', 5: 'E', 6: 'F', 7: 'G', 8: 'H', 9: 'I',
-            10: 'J', 11: 'K', 12: 'L', 13: 'M', 14: 'N', 15: 'Ñ', 16: 'O', 17: 'P',
-            18: 'Q', 19: 'R', 20: 'S', 21: 'T', 22: 'U', 23: 'V', 24: 'W', 25: 'X',
-            26: 'Y', 27: 'Z'
+            1:'A',2:'B',3:'C',4:'D',5:'E',6:'F',7:'G',8:'H',9:'I',10:'J',11:'K',12:'L',13:'M',
+            14:'N',15:'Ñ',16:'O',17:'P',18:'Q',19:'R',20:'S',21:'T',22:'U',23:'V',24:'W',25:'X',26:'Y',27:'Z'
         };
-
         const wordsData = [
-            { id: 'este', word: 'ESTE', code: [5, 20, 21, 5], row: 1 },
-            { id: 'quien', word: 'QUIEN', code: [18, 22, 9, 5, 14], row: 1 },
-            { id: 'toda', word: 'TODA', code: [21, 16, 4, 1], row: 1 },
-            { id: 'umbral', word: 'UMBRAL', code: [22, 13, 2, 19, 1, 12], row: 1 },
-            { id: 'cruce', word: 'CRUCE', code: [3, 19, 22, 3, 5], row: 2 },
-            { id: 'ignorancia', word: 'IGNORANCIA', code: [9, 7, 14, 16, 19, 1, 14, 3, 9, 1], row: 2 },
-            { id: 'pierda', word: 'PIERDA', code: [17, 9, 5, 19, 4, 1], row: 2 }
+            { id:'este', word:'ESTE', code:[5,20,21,5], row:1 },
+            { id:'quien', word:'QUIEN', code:[18,22,9,5,14], row:1 },
+            { id:'toda', word:'TODA', code:[21,16,4,1], row:1 },
+            { id:'umbral', word:'UMBRAL', code:[22,13,2,19,1,12], row:1 },
+            { id:'cruce', word:'CRUCE', code:[3,19,22,3,5], row:2 },
+            { id:'ignorancia', word:'IGNORANCIA', code:[9,7,14,16,19,1,14,3,9,1], row:2 },
+            { id:'pierda', word:'PIERDA', code:[17,9,5,19,4,1], row:2 }
         ];
-
-        const CORRECT_PHRASE = ['PIERDA', 'TODA', 'IGNORANCIA', 'QUIEN', 'CRUCE', 'ESTE', 'UMBRAL'];
+        const CORRECT_PHRASE = ['PIERDA','TODA','IGNORANCIA','QUIEN','CRUCE','ESTE','UMBRAL'];
 
         let currentActiveWordId = null;
         let currentInputSequence = [];
@@ -1762,29 +1608,22 @@
             currentInputSequence = [];
             decryptedWords = {};
             placedWords = Array(7).fill(null);
-
             const gridContainer = document.getElementById('numbers-grid-container');
             gridContainer.innerHTML = '';
-
             const rowTop = document.createElement('div');
             rowTop.className = 'numbers-row';
             const rowBottom = document.createElement('div');
             rowBottom.className = 'numbers-row';
-
-            // Primera línea: 01 al 13; segunda línea: 14 al 27
             for (let i = 1; i <= 27; i++) {
                 const numStr = String(i).padStart(2, '0');
                 const btn = document.createElement('button');
                 btn.className = 'num-btn';
                 btn.textContent = numStr;
                 btn.onclick = () => handleNumberClick(i);
-                if (i <= 13) rowTop.appendChild(btn);
-                else rowBottom.appendChild(btn);
+                if (i <= 13) rowTop.appendChild(btn); else rowBottom.appendChild(btn);
             }
-
             gridContainer.appendChild(rowTop);
             gridContainer.appendChild(rowBottom);
-
             renderWordsRows();
             renderDropSlots();
         }
@@ -1792,18 +1631,13 @@
         function renderWordsRows() {
             const row1 = document.getElementById('words-row-1');
             const row2 = document.getElementById('words-row-2');
-            row1.innerHTML = '';
-            row2.innerHTML = '';
-
+            row1.innerHTML = ''; row2.innerHTML = '';
             wordsData.forEach(item => {
                 const box = document.createElement('div');
                 box.className = 'word-box';
                 box.id = `word-box-${item.id}`;
-
                 const isPlacedInPhrase = placedWords.includes(item.id);
-
                 if (isPlacedInPhrase) {
-                    // Queda un espacio vacío en el sitio donde se encontraba originalmente
                     box.textContent = '';
                     box.classList.add('placed-empty');
                     box.draggable = false;
@@ -1811,9 +1645,7 @@
                     box.textContent = item.word;
                     box.classList.add('decrypted');
                     box.draggable = true;
-                    box.ondragstart = (e) => {
-                        e.dataTransfer.setData('text/plain', item.id);
-                    };
+                    box.ondragstart = (e) => { e.dataTransfer.setData('text/plain', item.id); };
                 } else if (currentActiveWordId === item.id) {
                     const partial = item.code.map((n, idx) => idx < currentInputSequence.length ? alphabetMap[n] : '_').join(' ');
                     box.textContent = partial;
@@ -1821,21 +1653,17 @@
                 } else {
                     box.textContent = item.code.map(() => '_').join(' ');
                 }
-
-                if (item.row === 1) row1.appendChild(box);
-                else row2.appendChild(box);
+                if (item.row === 1) row1.appendChild(box); else row2.appendChild(box);
             });
         }
 
         function renderDropSlots() {
             const dropZone = document.getElementById('phrase-drop-zone');
             dropZone.innerHTML = '';
-
             for (let i = 0; i < 7; i++) {
                 const slot = document.createElement('div');
                 slot.className = 'phrase-slot';
                 slot.dataset.slot = i;
-
                 const assignedWordId = placedWords[i];
                 if (assignedWordId) {
                     const wordObj = wordsData.find(w => w.id === assignedWordId);
@@ -1843,19 +1671,18 @@
                     slot.classList.add('filled-slot');
                     slot.onclick = () => removeWordFromSlot(i);
                 }
-
                 slot.ondragover = (e) => e.preventDefault();
                 slot.ondrop = (e) => {
                     e.preventDefault();
                     const wordId = e.dataTransfer.getData('text/plain');
                     if (wordId) assignWordToSlot(wordId, i);
                 };
-
                 dropZone.appendChild(slot);
             }
         }
 
         function handleNumberClick(num) {
+            resetIdle();
             if (currentActiveWordId === null) {
                 const matchedWord = wordsData.find(w => !decryptedWords[w.id] && w.code[0] === num);
                 if (matchedWord) {
@@ -1876,7 +1703,6 @@
                 }
             }
         }
-
         function checkSequenceProgress(wordObj) {
             if (currentInputSequence.length === wordObj.code.length) {
                 decryptedWords[wordObj.id] = wordObj.word;
@@ -1885,7 +1711,6 @@
             }
             renderWordsRows();
         }
-
         function assignWordToSlot(wordId, slotIndex) {
             const existingSlot = placedWords.indexOf(wordId);
             if (existingSlot !== -1) placedWords[existingSlot] = null;
@@ -1894,24 +1719,20 @@
             renderDropSlots();
             checkPhraseCompletion();
         }
-
         function removeWordFromSlot(slotIndex) {
             placedWords[slotIndex] = null;
             renderWordsRows();
             renderDropSlots();
             checkPhraseCompletion();
         }
-
         function checkPhraseCompletion() {
             const dropZone = document.getElementById('phrase-drop-zone');
             if (placedWords.includes(null)) {
                 dropZone.classList.remove('error-glow', 'success-glow');
                 return;
             }
-
             const currentPhraseArray = placedWords.map(id => wordsData.find(w => w.id === id).word);
             const isCorrect = currentPhraseArray.every((w, idx) => w === CORRECT_PHRASE[idx]);
-
             if (isCorrect) {
                 dropZone.classList.remove('error-glow');
                 dropZone.classList.add('success-glow');
@@ -1922,9 +1743,6 @@
             }
         }
 
-        /* =====================================================================
-           SECUENCIA FINAL DE INGRESO A LA GALERÍA AUDIOVISUAL
-           ===================================================================== */
         let galleryParticlesRaf = 0;
         let galleryDotsTimer = null;
         let galleryTypeTimer = null;
@@ -1943,65 +1761,41 @@
             const canvas = document.getElementById('gallery-particles-canvas');
             const q1Img = document.getElementById('gallery-q1-image');
             if (!canvas) return;
-
             if (galleryParticlesRaf) cancelAnimationFrame(galleryParticlesRaf);
             const ctx = canvas.getContext('2d', { alpha: true });
             const width = window.innerWidth;
             const height = window.innerHeight;
-            canvas.width = width;
-            canvas.height = height;
-
+            canvas.width = width; canvas.height = height;
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (reducedMotion) {
                 if (q1Img) q1Img.style.opacity = '1';
                 canvas.style.opacity = '0';
                 return;
             }
-
             const particleCount = width < 600 ? 1800 : 3400;
             const particles = [];
-
             for (let i = 0; i < particleCount; i++) {
                 const tx = Math.random() * width;
                 const ty = Math.random() * height;
                 const mode = Math.random();
                 let sx, sy;
-
-                if (mode < 0.4) {
-                    sx = tx + (Math.random() - 0.5) * 140;
-                    sy = -Math.random() * height * 0.35;
-                } else if (mode < 0.72) {
+                if (mode < 0.4) { sx = tx + (Math.random() - 0.5) * 140; sy = -Math.random() * height * 0.35; }
+                else if (mode < 0.72) {
                     const side = Math.random() > 0.5 ? 1 : -1;
                     sx = width / 2 + side * (width * 0.5 + Math.random() * 280);
                     sy = ty + (Math.random() - 0.5) * height * 0.5;
-                } else {
-                    sx = Math.random() * width;
-                    sy = Math.random() * height;
-                }
-
+                } else { sx = Math.random() * width; sy = Math.random() * height; }
                 const roll = Math.random();
                 const colorRGB = roll > 0.68 ? '56, 189, 248' : roll > 0.36 ? '255, 255, 255' : '200, 139, 50';
-
-                particles.push({
-                    sx, sy, tx, ty,
-                    delay: Math.random() * 550,
-                    duration: 1200 + Math.random() * 700,
-                    colorRGB,
-                    size: 1.5 + Math.random() * 1.8,
-                    trail: Math.random() > 0.45
-                });
+                particles.push({ sx, sy, tx, ty, delay: Math.random() * 550, duration: 1200 + Math.random() * 700, colorRGB, size: 1.5 + Math.random() * 1.8, trail: Math.random() > 0.45 });
             }
-
             canvas.style.opacity = '1';
             if (q1Img) q1Img.style.opacity = '0';
-
             const startTime = performance.now();
-
             function draw(now) {
                 ctx.clearRect(0, 0, width, height);
                 const elapsed = now - startTime;
                 ctx.globalCompositeOperation = 'lighter';
-
                 let arrivedCount = 0;
                 for (const p of particles) {
                     const localT = Math.max(0, elapsed - p.delay);
@@ -2010,41 +1804,31 @@
                     const x = p.sx + (p.tx - p.sx) * eased;
                     const y = p.sy + (p.ty - p.sy) * eased;
                     if (t >= 1) arrivedCount++;
-
                     if (p.trail && t < 0.95) {
                         const trailT = Math.max(0, eased - 0.18);
                         const trx = p.sx + (p.tx - p.sx) * trailT;
                         const tryY = p.sy + (p.ty - p.sy) * trailT;
                         ctx.strokeStyle = `rgba(${p.colorRGB}, 0.28)`;
                         ctx.lineWidth = p.size * 0.55;
-                        ctx.beginPath();
-                        ctx.moveTo(trx, tryY);
-                        ctx.lineTo(x, y);
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(trx, tryY); ctx.lineTo(x, y); ctx.stroke();
                     }
-
                     ctx.fillStyle = `rgba(${p.colorRGB}, 0.88)`;
                     const pSize = t > 0.95 ? p.size * 1.25 : p.size;
                     ctx.fillRect(x - pSize / 2, y - pSize / 2, pSize, pSize);
                 }
-
                 ctx.globalCompositeOperation = 'source-over';
                 const progressRatio = particleCount > 0 ? arrivedCount / particleCount : 1;
-
                 if (q1Img) {
                     const imgOpacity = Math.min(1, Math.max(0, (progressRatio - 0.25) / 0.65));
                     q1Img.style.opacity = String(imgOpacity);
                 }
-
-                if (elapsed < 2350) {
-                    galleryParticlesRaf = requestAnimationFrame(draw);
-                } else {
+                if (elapsed < 2350) { galleryParticlesRaf = requestAnimationFrame(draw); }
+                else {
                     if (q1Img) q1Img.style.opacity = '1';
                     canvas.style.transition = 'opacity 550ms ease';
                     canvas.style.opacity = '0';
                 }
             }
-
             galleryParticlesRaf = requestAnimationFrame(draw);
         }
 
@@ -2053,19 +1837,14 @@
             const captionText = document.getElementById('gallery-caption-text');
             const dotsEl = document.getElementById('gallery-dots-loop');
             if (!caption || !captionText || !dotsEl) return;
-
             if (galleryTypeTimer) clearTimeout(galleryTypeTimer);
             if (galleryDotsTimer) clearInterval(galleryDotsTimer);
-
             const baseText = 'INGRESANDO A LA GALERÍA AUDIOVISUAL DEL ECOSISTEMA QUIMERA';
             captionText.textContent = '';
             dotsEl.textContent = '';
             caption.style.opacity = '1';
-
-            // Secuencia de ida y vuelta: . -> .. -> ... -> .. -> .
             const dotSequence = ['.', '..', '...', '..'];
             let seqIdx = 0;
-
             let idx = 0;
             const typeNextChar = () => {
                 if (idx <= baseText.length) {
@@ -2081,16 +1860,13 @@
                     }, 340);
                 }
             };
-
             typeNextChar();
         }
 
         function revealGalleryPortalScene() {
             hideBackgroundEcosystemElementsPermanently();
-
             const stage = document.getElementById('gallery-portal-stage');
             stage.classList.add('visible');
-
             startGalleryHolographicParticles();
             startGalleryTypewriterCaption();
         }
@@ -2099,56 +1875,40 @@
             setTimeout(() => {
                 const retoContainer = document.getElementById('fase-reto-galeria');
                 retoContainer.classList.add('vaporize-effect');
-
                 setTimeout(() => {
                     retoContainer.style.display = 'none';
                     retoContainer.classList.remove('vaporize-effect');
-
                     const successContainer = document.getElementById('hologram-success-galeria');
                     const galeriaLock = document.getElementById('galeria-holo-lock');
                     const galeriaStatus = document.getElementById('galeria-lock-status');
-
                     galeriaLock.classList.remove('unlocked');
                     galeriaStatus.style.color = '#38bdf8';
                     galeriaStatus.style.textShadow = '0 0 20px #38bdf8';
-
                     successContainer.style.display = 'flex';
                     successContainer.classList.add('materialize-effect');
-
-                    // Animación de desbloqueo idéntica a indexQuimeratrix (400ms)
                     setTimeout(() => {
                         galeriaLock.classList.add('unlocked');
                         galeriaStatus.style.color = '#fef384';
                         galeriaStatus.style.textShadow = '0 0 20px #c88b32';
                     }, 400);
-
-                    // Evaporación del candado y cierre del modal tras exhibición
                     setTimeout(() => {
                         successContainer.classList.remove('materialize-effect');
                         successContainer.classList.add('vaporize-effect');
-
                         const modalBox = document.querySelector('.contenido-modal-galeria');
                         if (modalBox) modalBox.classList.add('vaporize-effect');
-
                         setTimeout(() => {
                             const modalGaleria = document.getElementById('modal-galeria');
                             if (modalGaleria) {
                                 modalGaleria.style.display = 'none';
                                 modalGaleria.classList.remove('tv-turn-on');
                             }
-
                             hideBackgroundEcosystemElementsPermanently();
                             revealGalleryPortalScene();
-
-                            // Desvanecimiento de la lluvia Matrix en blanco manteniendo QuimeraC3-Q1.webp y la leyenda
                             setTimeout(() => {
                                 matrixCanvas.style.opacity = '0';
                                 const whiteFade = document.getElementById('gallery-white-fade');
                                 if (whiteFade) whiteFade.classList.add('active');
-
-                                setTimeout(() => {
-                                    window.location.replace(GALLERY_URL);
-                                }, 1800);
+                                setTimeout(() => { window.location.replace(GALLERY_URL); }, 1800);
                             }, 2800);
                         }, 800);
                     }, 4400);
@@ -2156,10 +1916,14 @@
             }, 600);
         }
 
-        // ACTIVACIÓN DEL MODAL 2 AL CLICAR EN EL EMBLEMA INTERACTIVO (#hotspot-box)
         const hotspotBox = document.getElementById('hotspot-box');
         hotspotBox.addEventListener('click', (e) => {
             e.preventDefault();
+            resetIdle();
+
+            // ⚡ CASCADA DE POMPAS antes de abrir el modal
+            popAllMiniatures(420);
+            isIdleSystemPaused = true;
 
             initCryptexGame();
             document.getElementById('fase-reto-galeria').style.display = 'block';
@@ -2178,23 +1942,22 @@
                 startMatrix();
                 matrixCanvas.style.opacity = '1';
                 overlay.style.opacity = '0';
-
                 setTimeout(() => {
                     document.getElementById('modal-galeria').classList.add('tv-turn-on');
                 }, 800);
             }, 1000);
         });
 
-
-        /* =====================================================================
-           CONTROLES GENERALES, LATIDO Y ANIMACIÓN DE ENTRADA
-           ===================================================================== */
+        /* ============================================================
+           CONTROLES GENERALES
+           ============================================================ */
         const music = document.getElementById('bg-music');
         const audioToggle = document.getElementById('audio-toggle');
         let isMusicPlaying = false;
 
         audioToggle.addEventListener('click', (e) => {
             e.preventDefault();
+            resetIdle();
             if (isMusicPlaying) {
                 music.pause();
                 audioToggle.innerHTML = '<span style="color: #ffffff;">🎵</span> Música: OFF';
@@ -2210,6 +1973,7 @@
         const fullscreenToggle = document.getElementById('fullscreen-toggle');
         fullscreenToggle.addEventListener('click', (e) => {
             e.preventDefault();
+            resetIdle();
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().then(() => {
                     fullscreenToggle.textContent = '❌ Salir Pantalla Completa';
@@ -2226,21 +1990,15 @@
             document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
         });
 
-        // EFECTO DE LATIDO INTACTO A 106 LPM
         const bgTopLayer = document.getElementById('bg-top-layer');
         if (hotspotBox && bgTopLayer) {
             hotspotBox.addEventListener('mouseenter', () => bgTopLayer.classList.add('heartbeat-active'));
             hotspotBox.addEventListener('mouseleave', () => bgTopLayer.classList.remove('heartbeat-active'));
         }
 
-        /* ============================================================
-           ENTRADA PREMIUM DE TEXTOS (Staggered Blur Cascade)
-           ============================================================ */
         function splitIntoLetterSpans(el, className) {
             if (!el) return [];
-            if (el.dataset.splitDone === 'true') {
-                return Array.from(el.querySelectorAll('.' + className));
-            }
+            if (el.dataset.splitDone === 'true') return Array.from(el.querySelectorAll('.' + className));
             const text = el.textContent.trim();
             el.textContent = '';
             const spans = [];
@@ -2258,9 +2016,7 @@
 
         function splitIntoWordSpans(el) {
             if (!el) return [];
-            if (el.dataset.splitDone === 'true') {
-                return Array.from(el.querySelectorAll('.entrance-word > span'));
-            }
+            if (el.dataset.splitDone === 'true') return Array.from(el.querySelectorAll('.entrance-word > span'));
             const text = el.textContent.trim();
             el.textContent = '';
             const inner = [];
@@ -2279,17 +2035,13 @@
         }
 
         function runPremiumTextEntrance() {
-            const ecoEl     = document.querySelector('.ecosistema-title');
+            const ecoEl = document.querySelector('.ecosistema-title');
             const quimeraEl = document.querySelector('header h1');
-            const paraEl    = document.querySelector('header p');
-
+            const paraEl = document.querySelector('header p');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            // 1. Preparamos los splits ANTES de mostrar los padres
             const ecoLetters = splitIntoLetterSpans(ecoEl, 'entrance-letter');
             const quimeraLet = Array.from(quimeraEl.querySelectorAll('.quimera-letter'));
-            const paraWords  = splitIntoWordSpans(paraEl);
-
+            const paraWords = splitIntoWordSpans(paraEl);
             if (reducedMotion) {
                 ecoLetters.forEach(l => { l.style.opacity = '1'; });
                 quimeraLet.forEach(l => { l.style.opacity = '1'; });
@@ -2299,35 +2051,16 @@
                 paraEl.style.opacity = '1';
                 return;
             }
-
-            // QUIMERA: ocultamos las letras (los spans ya existen) antes de mostrar el padre
             quimeraLet.forEach(l => { l.style.opacity = '0'; });
-
-            // 2. Mostramos los contenedores (los hijos siguen invisibles por su opacity:0)
-            ecoEl.style.opacity     = '1';
+            ecoEl.style.opacity = '1';
             quimeraEl.style.opacity = '1';
-            paraEl.style.opacity    = '1';
-
-            // 3. ECOSISTEMA — ola de letras (200 ms + 55 ms/letra)
-            ecoLetters.forEach((l, i) => {
-                setTimeout(() => l.classList.add('animating'), 200 + i * 55);
-            });
-            const ecoTotal = 200 + ecoLetters.length * 55 + 1000;
-            setTimeout(() => ecoEl.classList.add('hologram-mode'), ecoTotal);
-
-            // 4. QUIMERA — flip 3D dorado (arranca a los 700 ms, 70 ms/letra)
-            quimeraLet.forEach((l, i) => {
-                setTimeout(() => l.classList.add('animating-3d'), 700 + i * 70);
-            });
-            const quimeraTotal = 700 + quimeraLet.length * 70 + 1300;
-            setTimeout(() => quimeraEl.classList.add('hologram-mode'), quimeraTotal);
-
-            // 5. PÁRRAFO — máscara por palabra (1.4 s, 45 ms/palabra)
-            paraWords.forEach((w, i) => {
-                setTimeout(() => w.classList.add('animating-word'), 1400 + i * 45);
-            });
-            const paraTotal = 1400 + paraWords.length * 45 + 900;
-            setTimeout(() => paraEl.classList.add('hologram-mode'), paraTotal);
+            paraEl.style.opacity = '1';
+            ecoLetters.forEach((l, i) => setTimeout(() => l.classList.add('animating'), 200 + i * 55));
+            setTimeout(() => ecoEl.classList.add('hologram-mode'), 200 + ecoLetters.length * 55 + 1000);
+            quimeraLet.forEach((l, i) => setTimeout(() => l.classList.add('animating-3d'), 700 + i * 70));
+            setTimeout(() => quimeraEl.classList.add('hologram-mode'), 700 + quimeraLet.length * 70 + 1300);
+            paraWords.forEach((w, i) => setTimeout(() => w.classList.add('animating-word'), 1400 + i * 45));
+            setTimeout(() => paraEl.classList.add('hologram-mode'), 1400 + paraWords.length * 45 + 900);
         }
 
         function runEcosystemEntrance() {
@@ -2341,7 +2074,7 @@
                 if (bgTopLayer) bgTopLayer.style.opacity = '1';
                 cursorGlow.classList.add('visible');
                 bgLayer.classList.add('bg-glitch-active');
-                
+
                 const cards = ['.card-1', '.card-2', '.card-3', '.card-4', '.card-5'];
                 cards.forEach(cardSel => {
                     const card = document.querySelector(cardSel);
@@ -2382,8 +2115,6 @@
                 fullscreenToggleBtn.classList.add('revealed', 'hologram-mode');
 
                 document.querySelector('header').style.opacity = '1';
-
-                // ENTRADA PREMIUM: Staggered Blur Cascade + 3D Letter Flip + Word Mask Reveal
                 runPremiumTextEntrance();
 
                 setTimeout(async () => {
@@ -2394,15 +2125,17 @@
                     await new Promise(r => setTimeout(r, 1200));
                     mainFooter.classList.remove('active-laser');
                     mainFooter.classList.add('revealed', 'hologram-mode');
+
+                    // ✨ Arranca el sistema de acumulación idle DESPUÉS de la entrada
+                    setTimeout(startIdleSystem, 500);
                 }, 1600);
             }
-
             requestAnimationFrame(iniciarAnimaciones);
         }
 
         window.addEventListener('DOMContentLoaded', runEcosystemEntrance);
 
-        // TRANSICIÓN DE SALIDA PARA EL RESTO DE ENLACES DE NAVEGACIÓN
+        // TRANSICIÓN DE SALIDA: POMPAS REVIENTAN + NAVEGACIÓN
         const allLinks = document.querySelectorAll('a[href]');
         allLinks.forEach(link => {
             link.addEventListener('click', function(e) {
@@ -2410,8 +2143,12 @@
                 const href = this.getAttribute('href');
                 if (href.startsWith('#')) return;
 
-                e.preventDefault(); 
+                e.preventDefault();
                 const targetUrl = this.href;
+
+                // 💥 Cascada de pompas antes de navegar
+                popAllMiniatures(380);
+                isIdleSystemPaused = true;
 
                 document.body.classList.add('blurred-page');
                 document.querySelectorAll('.top-bar, header, .container, #main-footer').forEach(el => {
