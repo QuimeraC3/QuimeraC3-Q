@@ -104,7 +104,49 @@
             background: linear-gradient(rgba(15, 23, 42, 0.00), rgba(15, 23, 42, 0.00)), url('Quimera_Ecosistema.webp');
             background-size: cover; background-position: center center;
             background-attachment: fixed;
-            opacity: 0; transition: opacity 1200ms ease;
+            opacity: 0;
+            clip-path: circle(0% at 50% 50%);
+            transform: scale(1.07);
+            filter: blur(6px) brightness(1.25);
+            transform-origin: center center;
+            will-change: opacity, clip-path, transform, filter;
+            transition: opacity 900ms ease;
+        }
+
+        /* Combinación maestra: apertura en iris/máscara + aterrizaje suave de cámara y enfoque */
+        #bg-layer.bg-master-entrance {
+            animation: masterIrisSettle 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes masterIrisSettle {
+            0% {
+                opacity: 0.35;
+                clip-path: circle(0% at 50% 50%);
+                transform: scale(1.08);
+                filter: blur(8px) brightness(1.35);
+            }
+            55% {
+                opacity: 1;
+                clip-path: circle(88% at 50% 50%);
+                transform: scale(1.025);
+                filter: blur(1.5px) brightness(1.08);
+            }
+            100% {
+                opacity: 1;
+                clip-path: circle(150% at 50% 50%);
+                transform: scale(1);
+                filter: blur(0px) brightness(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #bg-layer,
+            #bg-layer.bg-master-entrance {
+                animation: none !important;
+                clip-path: circle(150% at 50% 50%) !important;
+                transform: scale(1) !important;
+                filter: none !important;
+            }
         }
 
         #bg-top-layer {
@@ -291,16 +333,6 @@
             100% { transform: scale(1); }
         }
         #bg-top-layer.heartbeat-active { animation: heartbeat106 0.566s infinite cubic-bezier(0.4, 0, 0.6, 1); }
-
-        #bg-layer.bg-glitch-active { animation: bgGlitchAnim 0.35s steps(2, end) 1 both; }
-        @keyframes bgGlitchAnim {
-            0% { filter: hue-rotate(0deg) contrast(100%); transform: translate(0); }
-            20% { filter: hue-rotate(90deg) contrast(220%) invert(15%); transform: translate(-8px, 4px); }
-            40% { filter: hue-rotate(-90deg) contrast(180%); transform: translate(8px, -4px); }
-            60% { filter: invert(30%) contrast(250%); transform: translate(-4px, 2px); }
-            80% { filter: hue-rotate(45deg) contrast(150%); transform: translate(4px, -2px); }
-            100% { filter: none; transform: translate(0); }
-        }
 
         #intro-overlay {
             position: fixed; top: 0; left: 0;
@@ -1894,7 +1926,7 @@
 
         function hideBackgroundEcosystemElementsPermanently() {
             document.querySelectorAll('.ecosistema-title, header h1, header p, .container, #bg-layer, #bg-top-layer, #hotspot-box, .top-bar, #main-footer, #cursor-light-glow').forEach(el => {
-                el.classList.remove('active-laser', 'revealed', 'hologram-mode', 'glitch-slice-active', 'card-hologram-glow', 'heartbeat-active');
+                el.classList.remove('active-laser', 'revealed', 'hologram-mode', 'glitch-slice-active', 'card-hologram-glow', 'heartbeat-active', 'bg-master-entrance');
                 el.style.transition = 'none';
                 el.style.opacity = '0';
                 el.style.display = 'none';
@@ -2272,9 +2304,9 @@
             async function iniciarAnimaciones() {
                 overlay.style.opacity = '0';
                 bgLayer.style.opacity = '1';
+                bgLayer.classList.add('bg-master-entrance');
                 if (bgTopLayer) bgTopLayer.style.opacity = '1';
                 cursorGlow.classList.add('visible');
-                bgLayer.classList.add('bg-glitch-active');
 
                 const cards = ['.card-1', '.card-2', '.card-3', '.card-4', '.card-5'];
                 cards.forEach(cardSel => {
@@ -2285,7 +2317,6 @@
                 });
 
                 setTimeout(() => {
-                    bgLayer.classList.remove('bg-glitch-active');
                     cards.forEach(cardSel => {
                         const card = document.querySelector(cardSel);
                         if (!card) return;
