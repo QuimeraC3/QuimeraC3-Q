@@ -26,6 +26,7 @@
             overflow: hidden;
             position: relative;
             background-color: #000000;
+            transition: filter 1000ms ease;
         }
 
         .crt-scanlines {
@@ -886,6 +887,62 @@
             box-shadow: 0 0 75px rgba(254, 243, 132, 0.95), inset 0 0 25px rgba(254, 243, 132, 0.6);
         }
 
+        /* ============================================================
+           ENLACE "REGRESAR AL ECOSISTEMA" (esquina superior izquierda)
+           ============================================================ */
+        .return-to-ecosystem {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 26500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #c88b32;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(200, 139, 50, 0.65);
+            border-radius: 8px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 15px rgba(200, 139, 50, 0.3), 0 4px 14px rgba(0, 0, 0, 0.5);
+            letter-spacing: 0.04em;
+            opacity: 0;
+            pointer-events: none;
+            cursor: pointer;
+            transition: opacity 500ms ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+            user-select: none;
+        }
+
+        .return-to-ecosystem.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .return-to-ecosystem:hover {
+            color: #ffffff;
+            background: rgba(200, 139, 50, 0.5);
+            box-shadow: 0 0 28px rgba(200, 139, 50, 0.75), 0 4px 14px rgba(0, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .return-to-ecosystem.fading-out {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        @media (max-width: 650px) {
+            .return-to-ecosystem {
+                top: 12px;
+                left: 12px;
+                padding: 0.4rem 0.75rem;
+                font-size: 0.72rem;
+            }
+        }
+
         @media (max-width: 1200px) {
             body { height: auto; overflow-y: auto; overflow-x: hidden; }
             #bg-layer, #bg-top-layer { height: 100%; background-attachment: scroll; }
@@ -999,6 +1056,9 @@
         </div>
     </div>
 
+    <!-- ENLACE REGRESAR AL ECOSISTEMA (visible solo durante el ÚLTIMO RETO) -->
+    <a href="https://quimerac3.github.io/QuimeraC3-Q/" id="return-to-ecosystem-link" class="return-to-ecosystem">↩ REGRESAR AL ECOSISTEMA</a>
+
     <nav class="top-bar">
         <div class="top-bar-container">
             <a href="https://quimerac3.github.io/" class="brand-logo laser-burn-effect" id="brand-logo" data-text="QUIMERA - Inicio General"></a>
@@ -1045,6 +1105,7 @@
     <script>
         const ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q-MDQ/";
         const GALLERY_URL = "https://quimerac3.github.io/QuimeraC3-GAAV/";
+        const RETURN_ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q/";
 
         const assetImages = [
             'QuimeraC3-Q3_Mini.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp'
@@ -1107,7 +1168,6 @@
         let mouseX = -9999, mouseY = -9999;
         let pipetteTimeout = null;
 
-        /* ---- Puntero-pipeta de laboratorio ---- */
         const pipetteCursor = document.createElement('div');
         pipetteCursor.id = 'pipette-cursor';
         pipetteCursor.innerHTML = `<svg viewBox="0 0 44 80" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
@@ -1140,7 +1200,7 @@
         function showPipetteBriefly() {
             if (isIdleSystemPaused) return;
             pipetteCursor.classList.remove('visible');
-            void pipetteCursor.offsetWidth; // restart drip animation
+            void pipetteCursor.offsetWidth;
             pipetteCursor.classList.add('visible');
             if (pipetteTimeout) clearTimeout(pipetteTimeout);
             pipetteTimeout = setTimeout(() => {
@@ -1167,7 +1227,6 @@
         }
 
         function createMiniatureAt(homeX, homeY, spawnX, spawnY) {
-            // Reciclar la más antigua si llegamos al tope
             if (miniatures.length >= MAX_MINIATURES) {
                 const oldest = miniatures.find(m => !m.popping);
                 if (oldest) {
@@ -1224,10 +1283,8 @@
                 return;
             }
 
-            // La más reciente (última) divide
             const parent = activeParents[activeParents.length - 1];
 
-            // Segmento de ADN flotante en el centro del progenitor
             const dnaEl = document.createElement('div');
             dnaEl.className = 'mitosis-dna';
             dnaEl.textContent = '🧬';
@@ -1236,7 +1293,6 @@
             idleLayer.appendChild(dnaEl);
             setTimeout(() => { if (dnaEl.parentNode) dnaEl.parentNode.removeChild(dnaEl); }, 1000);
 
-            // Progenitor se hincha brevemente con glow dorado
             parent.targetScale = 1.25;
             parent.el.classList.add('mitosis-glow');
             setTimeout(() => {
@@ -1244,7 +1300,6 @@
                 parent.el.classList.remove('mitosis-glow');
             }, 420);
 
-            // Hijo emerge desde la posición del progenitor y vuela a su hogar
             setTimeout(() => {
                 createMiniatureAt(pos.x, pos.y, parent.x, parent.y);
             }, 180);
@@ -1294,7 +1349,6 @@
                 m.baseRot += m.rotSpeed;
                 m.scale += (m.targetScale - m.scale) * 0.12;
 
-                // Resorte suave al hogar
                 m.vx += (m.homeX - m.x) * 0.008;
                 m.vy += (m.homeY - m.y) * 0.008;
                 m.vx *= 0.9;
@@ -1302,7 +1356,6 @@
                 m.x += m.vx;
                 m.y += m.vy;
 
-                // Proximidad con el ratón: revienta con la pipeta
                 if (m.scale > 0.75) {
                     const halfSize = (MINI_SIZE * m.scale) / 2;
                     const centerX = m.x + MINI_SIZE / 2;
@@ -1317,7 +1370,6 @@
                     }
                 }
 
-                // Bob orgánico como offset visual (no afecta la física)
                 const bobY = Math.sin(m.phase) * 4;
                 const bobX = Math.cos(m.phase * 0.6) * 3;
 
@@ -1331,7 +1383,6 @@
             lastInteraction = performance.now();
         }
 
-        /* Revienta TODAS las miniaturas en cascada y llama a onComplete al final */
         function popAllMiniatures(staggerMs, onComplete) {
             if (miniatures.length === 0) {
                 if (onComplete) onComplete();
@@ -1354,7 +1405,6 @@
                     }
                     completed++;
                     if (completed === total && onComplete) {
-                        // Esperamos a que termine la animación de la última pompa
                         setTimeout(onComplete, 850);
                     }
                 }, delay);
@@ -1646,7 +1696,6 @@
             resetIdle();
             isIdleSystemPaused = true;
 
-            // 🧬 Pop en cascada → luego la transición general
             popAllMiniatures(300, () => {
                 document.getElementById('fase-bienvenida-container').style.display = 'block';
                 document.getElementById('fase-acertijo-container').style.display = 'none';
@@ -1968,6 +2017,13 @@
         }
 
         function triggerGaleriaSuccess() {
+            // ⬇ Ocultamos el enlace "REGRESAR AL ECOSISTEMA" al iniciar la transición
+            const returnLink = document.getElementById('return-to-ecosystem-link');
+            if (returnLink) {
+                returnLink.classList.remove('visible');
+                returnLink.classList.add('fading-out');
+            }
+
             setTimeout(() => {
                 const retoContainer = document.getElementById('fase-reto-galeria');
                 retoContainer.classList.add('vaporize-effect');
@@ -2038,10 +2094,65 @@
                     overlay.style.opacity = '0';
                     setTimeout(() => {
                         document.getElementById('modal-galeria').classList.add('tv-turn-on');
+                        // ⬆ Mostramos el enlace "REGRESAR AL ECOSISTEMA" cuando el modal es visible
+                        const returnLink = document.getElementById('return-to-ecosystem-link');
+                        if (returnLink) {
+                            returnLink.classList.remove('fading-out');
+                            requestAnimationFrame(() => returnLink.classList.add('visible'));
+                        }
                     }, 800);
                 }, 1000);
             });
         });
+
+        /* ============================================================
+           ENLACE "REGRESAR AL ECOSISTEMA" → salida con difuminación en blanco
+           ============================================================ */
+        function navigateToEcosystemFromReto() {
+            // Ocultar enlace inmediatamente
+            const link = document.getElementById('return-to-ecosystem-link');
+            if (link) {
+                link.classList.remove('visible');
+                link.classList.add('fading-out');
+            }
+
+            isIdleSystemPaused = true;
+
+            // Difuminación en blanco de toda la página
+            document.body.classList.add('blurred-page');
+
+            // Desvanecer todos los elementos visibles
+            document.querySelectorAll(
+                '.top-bar, header, .container, #main-footer, #hotspot-box, ' +
+                '#cursor-light-glow, #bg-layer, #bg-top-layer, #modal-galeria, ' +
+                '#idle-miniatures-layer, #matrix-canvas'
+            ).forEach(el => {
+                if (!el) return;
+                el.style.transition = 'opacity 1000ms ease';
+                el.style.opacity = '0';
+            });
+
+            // Fondo blanco puro sobre todo
+            const overlay = document.getElementById('intro-overlay');
+            overlay.style.zIndex = '50000';
+            overlay.style.transition = 'opacity 1200ms ease, background-color 1200ms ease';
+            overlay.style.backgroundColor = '#ffffff';
+            overlay.style.opacity = '1';
+            overlay.classList.remove('fade-out');
+
+            // Navegar tras el fundido
+            setTimeout(() => {
+                window.location.href = RETURN_ECOSYSTEM_URL;
+            }, 1400);
+        }
+
+        const returnToEcoLink = document.getElementById('return-to-ecosystem-link');
+        if (returnToEcoLink) {
+            returnToEcoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToEcosystemFromReto();
+            });
+        }
 
         /* ============================================================
            CONTROLES GENERALES
@@ -2224,11 +2335,14 @@
 
         window.addEventListener('DOMContentLoaded', runEcosystemEntrance);
 
-        // TRANSICIÓN DE SALIDA: POMPAS + NAVEGACIÓN
         const allLinks = document.querySelectorAll('a[href]');
         allLinks.forEach(link => {
             link.addEventListener('click', function(e) {
-                if (this.id === 'audio-toggle' || this.id === 'fullscreen-toggle' || this.id === 'quimera-link' || this.id === 'hotspot-box') return;
+                if (this.id === 'audio-toggle' ||
+                    this.id === 'fullscreen-toggle' ||
+                    this.id === 'quimera-link' ||
+                    this.id === 'hotspot-box' ||
+                    this.id === 'return-to-ecosystem-link') return;
                 const href = this.getAttribute('href');
                 if (href.startsWith('#')) return;
 
@@ -2236,7 +2350,6 @@
                 const targetUrl = this.href;
                 isIdleSystemPaused = true;
 
-                // 💥 Cascada → espera al último pop → transición
                 popAllMiniatures(300, () => {
                     document.body.classList.add('blurred-page');
                     document.querySelectorAll('.top-bar, header, .container, #main-footer').forEach(el => {
