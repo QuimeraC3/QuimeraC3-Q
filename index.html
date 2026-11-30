@@ -97,36 +97,6 @@
             opacity: 0; transition: opacity 1200ms ease;
         }
 
-        /* ============================================================
-           COMBINACIÓN MAESTRA SINCRONIZADA:
-           #bg-layer (Quimera_Ecosistema.webp),
-           #bg-top-layer (QuimeraC3-Q1.webp) y
-           las 5 tarjetas periféricas (.info-card)
-           ============================================================ */
-        @keyframes masterIrisMaskFilter {
-            0% {
-                opacity: 0.35;
-                clip-path: circle(0% at 50% 50%);
-                filter: blur(8px) brightness(1.35);
-            }
-            55% {
-                opacity: 1;
-                clip-path: circle(88% at 50% 50%);
-                filter: blur(1.5px) brightness(1.08);
-            }
-            100% {
-                opacity: 1;
-                clip-path: circle(150% at 50% 50%);
-                filter: blur(0px) brightness(1);
-            }
-        }
-
-        @keyframes masterBgScale {
-            0% { transform: scale(1.08); }
-            55% { transform: scale(1.025); }
-            100% { transform: scale(1); }
-        }
-
         #bg-layer {
             position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
@@ -134,19 +104,7 @@
             background: linear-gradient(rgba(15, 23, 42, 0.00), rgba(15, 23, 42, 0.00)), url('Quimera_Ecosistema.webp');
             background-size: cover; background-position: center center;
             background-attachment: fixed;
-            opacity: 0;
-            clip-path: circle(0% at 50% 50%);
-            transform: scale(1.08);
-            filter: blur(8px) brightness(1.35);
-            transform-origin: center center;
-            will-change: opacity, clip-path, transform, filter;
-            transition: opacity 900ms ease;
-        }
-
-        #bg-layer.bg-master-entrance {
-            animation:
-                masterIrisMaskFilter 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-                masterBgScale 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0; transition: opacity 1200ms ease;
         }
 
         #bg-top-layer {
@@ -157,41 +115,8 @@
             background-size: cover; background-position: center center;
             background-repeat: no-repeat; background-attachment: fixed;
             opacity: 0;
-            clip-path: circle(0% at 50% 50%);
-            filter: blur(8px) brightness(1.35);
-            transition: opacity 900ms ease, transform 0.2s ease;
+            transition: opacity 1200ms ease, transform 0.2s ease;
             pointer-events: none; transform-origin: center center;
-            will-change: opacity, clip-path, transform, filter;
-        }
-
-        #bg-top-layer.bg-master-entrance {
-            animation: masterIrisMaskFilter 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        #bg-top-layer.bg-master-entrance.heartbeat-active {
-            animation:
-                masterIrisMaskFilter 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-                heartbeat106 0.566s 2.1s infinite cubic-bezier(0.4, 0, 0.6, 1);
-        }
-
-        .info-card.bg-master-entrance {
-            animation: masterIrisMaskFilter 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #bg-layer,
-            #bg-layer.bg-master-entrance,
-            #bg-top-layer,
-            #bg-top-layer.bg-master-entrance,
-            .info-card.bg-master-entrance {
-                animation: none !important;
-                clip-path: circle(150% at 50% 50%) !important;
-                filter: none !important;
-            }
-            #bg-layer,
-            #bg-layer.bg-master-entrance {
-                transform: scale(1) !important;
-            }
         }
 
         /* ============================================================
@@ -367,6 +292,16 @@
         }
         #bg-top-layer.heartbeat-active { animation: heartbeat106 0.566s infinite cubic-bezier(0.4, 0, 0.6, 1); }
 
+        #bg-layer.bg-glitch-active { animation: bgGlitchAnim 0.35s steps(2, end) 1 both; }
+        @keyframes bgGlitchAnim {
+            0% { filter: hue-rotate(0deg) contrast(100%); transform: translate(0); }
+            20% { filter: hue-rotate(90deg) contrast(220%) invert(15%); transform: translate(-8px, 4px); }
+            40% { filter: hue-rotate(-90deg) contrast(180%); transform: translate(8px, -4px); }
+            60% { filter: invert(30%) contrast(250%); transform: translate(-4px, 2px); }
+            80% { filter: hue-rotate(45deg) contrast(150%); transform: translate(4px, -2px); }
+            100% { filter: none; transform: translate(0); }
+        }
+
         #intro-overlay {
             position: fixed; top: 0; left: 0;
             width: 100vw; height: 100vh;
@@ -513,6 +448,13 @@
             z-index: 100;
         }
 
+        .glitch-slice-active { animation: sliceGlitchMaster 0.35s steps(2, end) 1 both; }
+        @keyframes sliceGlitchMaster {
+            0% { transform: translateX(-50%) translate(0); filter: hue-rotate(0deg); }
+            50% { transform: translateX(-50%) translate(-12px, 6px); filter: contrast(220%) hue-rotate(90deg); }
+            100% { transform: translateX(-50%) translate(0); filter: none; }
+        }
+
         .hologram-mode { animation: hologramNeonGlow 3s ease-in-out infinite alternate; }
         @keyframes hologramNeonGlow {
             0% { text-shadow: 0 0 8px rgba(56, 189, 248, 0.7), 0 0 20px rgba(15, 118, 110, 0.5), 3px 3px 8px rgba(0, 0, 0, 0.8); }
@@ -555,10 +497,7 @@
             padding: 0.7rem 0.8rem;
             width: 20vw; max-width: 350px;
             box-shadow: var(--shadow);
-            clip-path: circle(0% at 50% 50%);
-            filter: blur(8px) brightness(1.35);
-            will-change: opacity, clip-path, transform, filter;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, opacity 900ms ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, opacity 1200ms ease;
             display: flex; flex-direction: column; gap: 0.2rem; text-align: center;
         }
         .info-card h2 {
@@ -1955,7 +1894,7 @@
 
         function hideBackgroundEcosystemElementsPermanently() {
             document.querySelectorAll('.ecosistema-title, header h1, header p, .container, #bg-layer, #bg-top-layer, #hotspot-box, .top-bar, #main-footer, #cursor-light-glow').forEach(el => {
-                el.classList.remove('active-laser', 'revealed', 'hologram-mode', 'card-hologram-glow', 'heartbeat-active', 'bg-master-entrance');
+                el.classList.remove('active-laser', 'revealed', 'hologram-mode', 'glitch-slice-active', 'card-hologram-glow', 'heartbeat-active');
                 el.style.transition = 'none';
                 el.style.opacity = '0';
                 el.style.display = 'none';
@@ -2333,28 +2272,27 @@
             async function iniciarAnimaciones() {
                 overlay.style.opacity = '0';
                 bgLayer.style.opacity = '1';
-                bgLayer.classList.add('bg-master-entrance');
-                if (bgTopLayer) {
-                    bgTopLayer.style.opacity = '1';
-                    bgTopLayer.classList.add('bg-master-entrance');
-                }
+                if (bgTopLayer) bgTopLayer.style.opacity = '1';
                 cursorGlow.classList.add('visible');
+                bgLayer.classList.add('bg-glitch-active');
 
                 const cards = ['.card-1', '.card-2', '.card-3', '.card-4', '.card-5'];
                 cards.forEach(cardSel => {
                     const card = document.querySelector(cardSel);
                     if (!card) return;
                     card.style.opacity = '1';
-                    card.classList.add('bg-master-entrance');
+                    card.classList.add('glitch-slice-active');
                 });
 
                 setTimeout(() => {
+                    bgLayer.classList.remove('bg-glitch-active');
                     cards.forEach(cardSel => {
                         const card = document.querySelector(cardSel);
                         if (!card) return;
+                        card.classList.remove('glitch-slice-active');
                         card.classList.add('card-hologram-glow');
                     });
-                }, 2100);
+                }, 350);
 
                 document.querySelector('.top-bar').style.opacity = '1';
 
