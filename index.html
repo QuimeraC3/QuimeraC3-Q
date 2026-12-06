@@ -934,26 +934,241 @@
             pointer-events: none !important;
         }
 
-        @media (max-width: 650px) {
-            .return-to-ecosystem {
-                top: 12px;
-                left: 12px;
-                padding: 0.3rem 0.5625rem;
-                font-size: 0.54rem;
-            }
+
+        /* ═══════════════════════════════════════════════════════════════════════
+           ADAPTACIÓN A CUALQUIER PANTALLA
+           Marco de referencia: 1600 × 900 px (16:9) = las imágenes de 1671×940.
+           · El «escenario» (imagen + tarjetas + hotspot + títulos) se escala completo y
+             alineado dentro de la pantalla visible (nunca se recorta ni se desplaza).
+             --st-x/y/w/h  rectángulo del escenario (px)      --k  «1 px de referencia»
+           · Celulares/tablets en vertical: composición vertical sin scroll.
+           · Modales: el texto se mide y se acomoda para caber completo.
+           ═══════════════════════════════════════════════════════════════════════ */
+        @property --u { syntax: '<length>'; inherits: true; initial-value: 16px; }
+        :root {
+            --app-h: 100vh;
+            --vh1: calc(var(--app-h) / 100);
+            /* --foot-h = alto real del pie (lo mide el script). A 1600×900 el pie tapa 34.25 px de la imagen; si en una pantalla chica
+               el pie ocupara más que esa proporción (texto en dos renglones), el escenario se reduce lo justo para que no tape
+               la etiqueta «VISIÓN». Con --foot-h = 0 esta regla no interviene. */
+            --foot-h: 0px;
+            --k1: min(calc(100vw / 1600), calc(var(--app-h) / 900), calc((var(--app-h) - var(--foot-h) + 0.5px) / 865.75));
+            --st-w: calc(1600 * var(--k1));
+            --st-h: calc(900 * var(--k1));
+            --st-x: calc((100vw - var(--st-w)) / 2);
+            --st-y: min(calc((var(--app-h) - var(--st-h)) / 2), calc(var(--app-h) - var(--foot-h) - 0.9619 * var(--st-h)));
+            --k: calc(var(--st-w) / 1600);
+            --ks: max(var(--k), 0.6px);
+            --f: 1;
+            /* modales */
+            --mb: max(12px, calc(16 * var(--k1)));
+            --ov-x: max(6px, 5vw);
+            --ov-y: max(6px, calc(6 * var(--vh1)));
+            --win-w: calc(100vw - 2 * var(--ov-x));
+            --win-max-r: max(calc(900 * var(--k1)), min(100vw, 760px));
+            --win-max-g: max(calc(980 * var(--k1)), min(100vw, 820px));
+        }
+        @supports (height: 100dvh) { :root { --app-h: 100dvh; } }
+        @media (max-width: 600px) { :root { --ov-x: max(6px, 3vw); } }
+        @media (max-width: 600px), (max-height: 520px) { :root { --ov-y: max(6px, calc(2.6 * var(--vh1))); } }
+
+        /* (sin fondo en html: el negro de body debe seguir propagándose al lienzo, detrás de las capas z-index negativas) */
+        html { height: 100%; overflow: hidden; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior: none; }
+        body { width: 100%; height: var(--app-h); min-height: 0; overflow: hidden; touch-action: manipulation; }
+        /* Último recurso (pantallas diminutas con muy poco alto): permite desplazar en lugar de recortar */
+        html.stage-scroll { overflow-y: auto; }
+        html.stage-scroll body { height: auto; min-height: var(--app-h); overflow: visible; }
+
+        /* Capas que cubren toda la pantalla visible */
+        .crt-scanlines, .cursor-light-glow, #matrix-canvas, #intro-overlay, #gallery-white-fade, #gallery-portal-stage { top: 0; left: 0; width: 100%; height: var(--app-h); }
+        #gallery-portal-stage, #gallery-white-fade { inset: auto; top: 0; left: 0; }
+        #idle-miniatures-layer { inset: auto; top: 0; left: 0; width: 100%; height: var(--app-h); }
+
+        /* ── Escenario: las imágenes (1671×940 ≈ 16:9) siempre completas y alineadas ── */
+        #bg-layer, #bg-top-layer { left: var(--st-x); top: var(--st-y); width: var(--st-w); height: var(--st-h); background-attachment: scroll; }
+        #bg-layer { background: none; }
+        #bg-layer::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: url('Quimera_Ecosistema.webp') center center / cover no-repeat; }
+        /* Relleno de los costados/bordes: la misma imagen, difuminada y oscurecida (solo se ve si la pantalla no es 16:9) */
+        #bg-layer::before { content: ''; position: absolute; left: calc(-1 * var(--st-x) - 40px); top: calc(-1 * var(--st-y) - 40px); width: calc(100vw + 80px); height: calc(var(--app-h) + 80px); background: url('Quimera_Ecosistema.webp') center center / cover no-repeat; filter: blur(22px) brightness(0.5) saturate(1.2); }
+        html.no-bars #bg-layer::before { display: none; }
+
+        #hotspot-box { left: calc(var(--st-x) + 600 * var(--k)); top: calc(var(--st-y) + 200 * var(--k)); width: calc(380 * var(--k)); height: calc(325 * var(--k)); }
+        #stage-slot { display: none; }
+
+        header, .container { left: var(--st-x); top: var(--st-y); width: var(--st-w); height: var(--st-h); }
+        .container { overflow: hidden; }
+
+        .ecosistema-title { top: max(11%, calc(var(--bar-h, 0px) - var(--st-y) + 1px)); font-size: max(14px, calc(64 * var(--k))); -webkit-text-stroke-width: max(0.5px, calc(1.5 * var(--k))); text-shadow: calc(4 * var(--k)) calc(4 * var(--k)) calc(10 * var(--k)) rgba(0, 0, 0, 0.8); }
+        header h1 { top: 61%; font-size: max(24px, calc(112 * var(--k))); -webkit-text-stroke-width: max(0.5px, calc(1.5 * var(--k))); text-shadow: calc(4 * var(--k)) calc(4 * var(--k)) calc(10 * var(--k)) rgba(0, 0, 0, 0.8); }
+        header p { --pfs: max(10.5px, calc(24 * var(--k))); top: calc(61% + 116 * var(--k)); margin-bottom: 0; font-size: var(--pfs); max-width: calc(var(--pfs) * 1000 / 24); -webkit-text-stroke-width: max(0.4px, calc(1 * var(--k))); text-shadow: 0 0 calc(8 * var(--k)) rgba(56, 189, 248, 0.4), calc(4 * var(--k)) calc(4 * var(--k)) calc(10 * var(--k)) rgba(0, 0, 0, 0.8); }
+
+        /* Brillos de los textos proporcionales a la escala */
+        @keyframes hologramNeonGlow {
+            0% { text-shadow: 0 0 calc(8 * var(--ks)) rgba(56, 189, 248, 0.7), 0 0 calc(20 * var(--ks)) rgba(15, 118, 110, 0.5), calc(3 * var(--ks)) calc(3 * var(--ks)) calc(8 * var(--ks)) rgba(0, 0, 0, 0.8); }
+            50% { text-shadow: 0 0 calc(20 * var(--ks)) rgba(56, 189, 248, 1), 0 0 calc(35 * var(--ks)) rgba(56, 189, 248, 0.8), 0 0 calc(50 * var(--ks)) rgba(200, 139, 50, 0.6), calc(3 * var(--ks)) calc(3 * var(--ks)) calc(8 * var(--ks)) rgba(0, 0, 0, 0.8); }
+            100% { text-shadow: 0 0 calc(8 * var(--ks)) rgba(56, 189, 248, 0.7), 0 0 calc(20 * var(--ks)) rgba(15, 118, 110, 0.5), calc(3 * var(--ks)) calc(3 * var(--ks)) calc(8 * var(--ks)) rgba(0, 0, 0, 0.8); }
         }
 
-        @media (max-width: 1200px) {
-            body { height: auto; overflow-y: auto; overflow-x: hidden; }
-            #bg-layer, #bg-top-layer { height: 100%; background-attachment: scroll; }
-            .top-bar { position: relative; background-color: rgba(11, 19, 41, 0.85); padding: 0.75rem 1rem; }
-            .top-bar-container { flex-direction: column; gap: 0.5rem; text-align: center; }
-            header { position: relative; height: auto; padding: 2rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-            .ecosistema-title, header h1, header p { position: relative !important; top: auto !important; left: auto !important; transform: none !important; width: 100% !important; max-width: 100% !important; }
-            .container { position: relative; height: auto; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 0 1rem 2rem 1rem; }
-            .info-card { position: relative !important; width: 100% !important; max-width: 420px !important; margin: 0 auto; background-color: rgba(15, 23, 42, 0.75); }
-            footer.laser-burn-effect { position: relative !important; margin-top: 1rem; padding: 1rem; }
+        /* ── Tarjetas: encima de las etiquetas pintadas en la imagen (posiciones en % del escenario) ── */
+        .info-card { max-width: none; padding: calc(11.2 * var(--k)) calc(12.8 * var(--k)); gap: calc(3.2 * var(--k)); border-radius: calc(12 * var(--k)); border-width: max(1px, calc(1 * var(--k))); }
+        .info-card h2 { font-size: calc(25.6 * var(--k)); -webkit-text-stroke-width: max(0.3px, calc(0.5 * var(--k))); }
+        .info-card p { font-size: calc(20 * var(--k)); -webkit-text-stroke-width: max(0.3px, calc(0.5 * var(--k))); }
+        .card-1 { top: 15%; left: 3%; width: 15%; transform: translateX(-10%) translateY(-25%); }
+        .card-1:hover { transform: translateX(-10%) translateY(-25%) translateY(calc(-6 * var(--k))); }
+        .card-2 { top: 46.5%; left: 2.25%; width: 14%; transform: translateX(-10%) translateY(-25%); }
+        .card-2:hover { transform: translateX(-10%) translateY(-25%) translateY(calc(-6 * var(--k))); }
+        .card-3 { top: 81.4%; left: 49%; width: 12%; padding: calc(3.2 * var(--k)) calc(11.2 * var(--k)); transform: translateX(-50%) translateY(55%); }
+        .card-3:hover { transform: translateX(-50%) translateY(55%) translateY(calc(-6 * var(--k) - var(--c3-lift, 0px))); }
+        .card-4 { top: 46.5%; right: 1.75%; width: 14.5%; transform: translateX(10%) translateY(-25%); }
+        .card-4:hover { transform: translateX(10%) translateY(-25%) translateY(calc(-6 * var(--k))); }
+        .card-5 { top: 15%; right: 2.5%; width: 17.5%; transform: translateX(10%) translateY(-25%); }
+        .card-5:hover { transform: translateX(10%) translateY(-25%) translateY(calc(-6 * var(--k))); }
+
+        /* El número de renglones de cada texto es el que tendría a 1600×900 (lo decide el script con la tipografía real) */
+        @media not all and (max-aspect-ratio: 9/10) {
+            .info-card .nw { white-space: nowrap; }
+            .info-card .l2 { min-height: 3.2em; }
         }
+
+        /* ── Barra superior y pie: ocupan todo el ancho visible ── */
+        .top-bar { padding: calc(13.6 * var(--ks)) calc(32 * var(--ks)); }
+        .brand-logo { font-size: max(11px, calc(17.6 * var(--ks))); }
+        .nav-links { gap: calc(20 * var(--ks)); }
+        .nav-links a { font-size: max(10.5px, calc(14.4 * var(--ks))); }
+        #audio-toggle, #fullscreen-toggle { padding: calc(5.6 * var(--ks)) calc(14.4 * var(--ks)); border-radius: calc(20 * var(--ks)); white-space: nowrap; }
+        footer.laser-burn-effect { padding: calc(6.4 * var(--ks)) calc(32 * var(--ks)); font-size: max(9.5px, calc(12.8 * var(--ks))); }
+        footer p { line-height: 1.6; }
+
+        /* Elementos que aún no se «revelan» con el láser no deben recibir toques */
+        .laser-burn-effect:not(.active-laser):not(.revealed) { pointer-events: none; }
+
+        /* Palabra elegida con un toque (pantallas táctiles): se coloca tocando su lugar en la frase */
+        .word-box.tap-selected { border-color: #fef384; box-shadow: 0 0 calc(1.2 * var(--u, 16px)) rgba(254, 243, 132, 0.9), inset 0 0 10px rgba(0, 0, 0, 0.8); transform: translateY(-2px); }
+
+        /* Aviso «REGRESAR AL ECOSISTEMA» */
+        .return-to-ecosystem { top: clamp(8px, calc(2.45 * var(--vh1)), 22px); left: clamp(8px, 1.4vw, 22px); font-size: clamp(10px, 1.2vw, 12.6px); padding: 0.375rem 0.75rem; }
+        @media (max-width: 650px) { .return-to-ecosystem { top: 8px; left: 8px; font-size: 10px; padding: 4px 8px; } }
+
+        /* En pantallas táctiles no hay «hover»: nada debe depender de él ni estorbar los toques
+           (así el primer toque abre el enlace en lugar de quedarse en un «hover» pegado) */
+        @media (hover: none) {
+            .idle-mini { pointer-events: none; }
+            .info-card:hover { background-color: transparent; }
+            .info-card:hover h2, .info-card:hover p { opacity: 0; }
+            .card-1:hover, .card-2:hover { transform: translateX(-10%) translateY(-25%); }
+            .card-3:hover { transform: translateX(-50%) translateY(55%); }
+            .card-4:hover, .card-5:hover { transform: translateX(10%) translateY(-25%); }
+            .glyph-box:hover:not(.used), .num-btn:hover { transform: none; }
+        }
+
+        /* ═════ Portal de la galería: la imagen del emblema queda exactamente donde estaba en la página ═════ */
+        #gallery-q1-image { inset: auto; left: var(--st-x); top: var(--st-y); width: var(--st-w); height: var(--st-h); object-fit: cover; }
+        #gallery-entering-caption { top: calc(var(--st-y) + 567 * var(--k)); width: min(calc(1160 * var(--k)), 94vw); font-size: max(13px, calc(36 * var(--k))); }
+
+        /* ═════ Celulares y tablets en vertical: composición vertical, todo visible sin desplazar ═════ */
+        @media (max-aspect-ratio: 9/10) {
+            :root {
+                --st-w: 100vw; --st-h: calc(100vw * 9 / 16); --st-x: 0px; --st-y: calc(30 * var(--vh1));
+            }
+            body { display: flex; flex-direction: column; }
+            .top-bar { position: relative; flex: none; width: 100%; padding: clamp(5px, calc(1.1 * var(--vh1)), 12px) clamp(10px, 3vw, 28px); background-color: rgba(11, 19, 41, 0.6); backdrop-filter: blur(6px); }
+            .top-bar-container { flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; }
+            .brand-logo { font-size: calc(clamp(12px, 3.4vw, 17.6px) * var(--f)); }
+            .nav-links { gap: clamp(6px, 2vw, 14px); justify-content: center; }
+            .nav-links a { font-size: calc(clamp(11px, 3vw, 14.4px) * var(--f)); }
+            #audio-toggle, #fullscreen-toggle { padding: 0.38em 0.95em; border-radius: 999px; }
+
+            header { position: relative; left: auto; top: auto; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(clamp(2px, calc(0.6 * var(--vh1)), 8px) * var(--f)); padding: 0 3vw; }
+            .ecosistema-title, header h1, header p { position: relative !important; top: auto !important; left: auto !important; transform: none !important; width: 100% !important; margin: 0 !important; }
+            .ecosistema-title { font-size: calc(clamp(14px, min(7.4vw, calc(3.9 * var(--vh1))), 44px) * var(--f)); -webkit-text-stroke-width: max(0.5px, 0.0234em); text-shadow: 0.06em 0.06em 0.15em rgba(0, 0, 0, 0.8); }
+            header h1 { font-size: calc(clamp(26px, min(13vw, calc(7.4 * var(--vh1))), 96px) * var(--f)); -webkit-text-stroke-width: max(0.5px, 0.0134em); text-shadow: 0.036em 0.036em 0.09em rgba(0, 0, 0, 0.8); line-height: 1.05; }
+            header p { --pfs: calc(clamp(10.5px, min(4vw, calc(2.3 * var(--vh1))), 24px) * var(--f)); font-size: var(--pfs); max-width: min(100%, 38em) !important; -webkit-text-stroke-width: max(0.3px, 0.04em); line-height: 1.35; }
+
+            #stage-slot { display: block; flex: none; align-self: center; aspect-ratio: 16 / 9; width: auto; height: calc(min(56.25vw, calc(38 * var(--vh1))) * var(--f)); }
+
+            .container { position: relative; left: auto; top: auto; flex: none; width: 100%; height: auto; overflow: visible; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(clamp(5px, 1.4vw, 12px) * var(--f)); padding: calc(clamp(4px, calc(1 * var(--vh1)), 12px) * var(--f)) clamp(10px, 3vw, 24px) calc(clamp(4px, calc(1 * var(--vh1)), 12px) * var(--f)); }
+            .info-card { position: relative; top: auto; left: auto; right: auto; bottom: auto; width: auto !important; transform: none !important; padding: calc(clamp(6px, min(2.2vw, calc(1.2 * var(--vh1))), 16px) * var(--f)) calc(clamp(6px, 2vw, 14px) * var(--f)); gap: 1px; border-radius: 10px; border-width: 1px; background-color: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); justify-content: center; }
+            .info-card h2 { opacity: 1; font-size: calc(clamp(12px, min(4.6vw, calc(2.6 * var(--vh1))), 24px) * var(--f)); line-height: 1.25; -webkit-text-stroke-width: 0.4px; }
+            .info-card p { opacity: 0.9; font-size: calc(clamp(10px, min(3.3vw, calc(1.9 * var(--vh1))), 17px) * var(--f)); line-height: 1.25; font-weight: 600; -webkit-text-stroke-width: 0.3px; }
+            .info-card:hover, .info-card:active { background-color: #ffffff; }
+            .info-card:hover p { color: #000; }
+            .card-5 { grid-column: 1 / -1; }
+            @media (hover: none) {
+                .info-card:hover { background-color: rgba(15, 23, 42, 0.72); }
+                .info-card:hover h2 { opacity: 1; color: #ffffff; }
+                .info-card:hover p { opacity: 0.9; color: #ffffff; }
+            }
+
+            footer.laser-burn-effect { position: relative !important; bottom: auto !important; left: auto !important; width: 100% !important; flex: none; padding: calc(clamp(3px, calc(0.8 * var(--vh1)), 8px) * var(--f)) clamp(8px, 2.5vw, 20px); font-size: calc(clamp(9.5px, 2.6vw, 12.8px) * var(--f)); }
+            footer p { line-height: 1.4; }
+
+            #gallery-entering-caption { top: calc(var(--st-y) + var(--st-h) + 3 * var(--vh1)); font-size: clamp(12px, 3.6vw, 22px); }
+        }
+        @media (max-aspect-ratio: 9/10) and (min-width: 700px) {
+            .container { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .card-5 { grid-column: auto; }
+            .info-card h2 { font-size: calc(clamp(11px, min(1.95vw, calc(2.2 * var(--vh1))), 19px) * var(--f)); }
+            .info-card p { font-size: calc(clamp(10px, min(1.5vw, calc(1.7 * var(--vh1))), 15px) * var(--f)); }
+        }
+        @media (max-aspect-ratio: 9/10) and (max-height: 600px) { .info-card p { display: none; } }
+
+        /* ═════ Modales: el texto se mide y se acomoda para caber completo ═════
+           --u  = «1 em» del modal (px)   --fit  factor global de tamaño (lo calcula el script)
+           --cp = holgura 0 → 1: con 1 los espacios son los del original; se comprimen al reducirse la letra */
+        #modal-principal, #modal-galeria { top: 0; left: 0; width: 100%; height: var(--app-h); align-items: flex-start; padding: var(--ov-top, var(--ov-y)) var(--ov-x) var(--ov-y); --win-h: calc(var(--app-h) - var(--ov-top, var(--ov-y)) - var(--ov-y)); }
+        .contenido-modal-principal { width: min(var(--win-w), var(--win-max-r)); max-width: none; min-height: 0; height: var(--win-h); }
+        .contenido-modal-galeria { width: min(var(--win-w), var(--win-max-g)); max-width: none; min-height: 0; height: var(--win-h); }
+
+        .modal-scroll-wrapper { --fit: 1; --lz: 1; --cp: 1; --u: calc(var(--mb) * var(--fit)); --g: calc(0.35 + 0.65 * var(--cp)); font-size: var(--u); line-height: calc(1.25 + 0.35 * var(--cp)); padding: calc(3 * var(--g) * var(--u)) min(calc((1.2 + 2.3 * var(--cp)) * var(--u)), 5vw); max-height: calc(var(--win-h) - 3px); overflow-x: hidden; overflow-y: auto; }
+        .modal-scroll-wrapper.fit-ok { overflow-y: hidden; }
+        .modal-scroll-wrapper.fitting { overflow-y: hidden; }
+        .modal-scroll-wrapper.fitting, .modal-scroll-wrapper.fitting * { transition: none !important; }
+        .fit-end { height: 0; margin: 0; padding: 0; overflow: hidden; pointer-events: none; }
+
+        .titulo-oculto { font-size: calc((2.1 + 0.4 * var(--cp)) * var(--u)); margin-bottom: calc(1.5 * var(--g) * var(--u)); padding: 0 calc(0.94 * var(--u)); line-height: calc(1.15 + 0.45 * var(--cp)); -webkit-text-stroke-width: max(0.5px, calc(0.0625 * var(--u))); }
+        .acertijo-poema { font-size: calc(1.45 * var(--u)); margin-bottom: calc(1.8 * var(--g) * var(--u)); line-height: calc(1.35 + 0.35 * var(--cp)); -webkit-text-stroke-width: max(0.3px, calc(0.031 * var(--u))); }
+        .btn-continuar-link { font-size: calc(1.5 * var(--u)); margin-top: calc(2 * var(--g) * var(--u)); -webkit-text-stroke-width: max(0.3px, calc(0.031 * var(--u))); }
+        .glyphs-section-title { font-size: calc(1.5 * var(--u)); margin-bottom: calc(0.5 * var(--g) * var(--u)); -webkit-text-stroke-width: max(0.4px, calc(0.0625 * var(--u))); }
+        .glyphs-wrapper { gap: calc(0.6 * var(--g) * var(--u)); margin: calc(0.8 * var(--g) * var(--u)) 0 calc(1.5 * var(--g) * var(--u)) 0; }
+        /* Con letra grande (cp = 1) las casillas miden lo mismo que en el original; con letra chica se compactan un poco */
+        .glyph-box, .target-box { width: calc((3.0 + 0.4375 * var(--cp)) * var(--u)); height: calc((3.7 + 0.9875 * var(--cp)) * var(--u)); font-size: calc((1.5 + 0.3 * var(--cp)) * var(--u)); border-width: max(1px, calc(0.125 * var(--u))); border-radius: calc(0.5 * var(--u)); }
+        #puzzle-content-area .glyphs-section-title[style] { margin-top: calc(1 * var(--g) * var(--u)) !important; }
+        #reset-container { margin-top: calc(1.2 * var(--g) * var(--u)) !important; }
+        #btn-reset { padding: calc(0.5 * var(--u)) calc(1.2 * var(--u)) !important; font-size: var(--u) !important; border-radius: calc(1.25 * var(--u)) !important; }
+
+        #hologram-locks-group-container { min-height: calc(var(--win-h) - 3px - 6 * var(--g) * var(--u)); }
+        .locks-container-group { gap: calc(2.5 * var(--g) * var(--u)); }
+        .holo-lock, .holo-lock-large { zoom: var(--lz); }
+        #locks-status-text { font-size: calc(1.7 * var(--u)) !important; margin-top: calc(1.2 * var(--g) * var(--u)) !important; }
+
+        .titulo-galeria { font-size: calc((2.0 + 0.35 * var(--cp)) * var(--u)); margin-bottom: calc(1.2 * var(--g) * var(--u)); padding: 0 calc(0.625 * var(--u)); line-height: calc(1.15 + 0.45 * var(--cp)); -webkit-text-stroke-width: max(0.4px, calc(0.047 * var(--u))); }
+        .texto-galeria { font-size: calc(1.38 * var(--u)); margin-bottom: calc(1.5 * var(--g) * var(--u)); line-height: calc(1.3 + 0.35 * var(--cp)); -webkit-text-stroke-width: max(0.3px, calc(0.031 * var(--u))); }
+        .numbers-grid { gap: calc(0.5 * var(--g) * var(--u)); margin: calc(1 * var(--g) * var(--u)) auto; max-width: calc(57.5 * var(--u)); }
+        .numbers-row { gap: calc(0.42 * var(--g) * var(--u)); }
+        .num-btn { font-size: calc(1.12 * var(--u)); padding: calc(0.48 * var(--g) * var(--u)) calc(0.68 * var(--u)); border-width: max(1px, calc(0.094 * var(--u))); border-radius: calc(0.375 * var(--u)); line-height: 1.2; }
+        .words-rows-container { gap: calc(0.8 * var(--g) * var(--u)); margin-bottom: calc(1.5 * var(--g) * var(--u)); }
+        .word-row { gap: calc(1 * var(--g) * var(--u)); }
+        .word-box { padding: calc(0.5 * var(--g) * var(--u)) calc(1 * var(--u)); min-width: calc(7.1875 * var(--u)); height: calc(3 * var(--u)); font-size: calc(1.5 * var(--u)); border-width: max(1px, calc(0.125 * var(--u))); border-radius: calc(0.5 * var(--u)); white-space: nowrap; }
+        .phrase-drop-container { max-width: calc(53.75 * var(--u)); min-height: calc(4.6875 * var(--u)); margin: calc(1.5 * var(--g) * var(--u)) auto calc(1 * var(--g) * var(--u)) auto; padding: calc(1 * var(--g) * var(--u)); gap: calc(0.6 * var(--g) * var(--u)); border-width: max(1px, calc(0.125 * var(--u))); border-radius: calc(0.75 * var(--u)); }
+        .phrase-slot { width: calc(6.75 * var(--u)); height: calc(3 * var(--u)); font-size: calc(1.5 * var(--u)); border-radius: calc(0.375 * var(--u)); white-space: nowrap; }
+        .touch-hint { display: none; margin: calc(0.2 * var(--g) * var(--u)) auto 0; max-width: calc(50 * var(--u)); color: #38bdf8; font-weight: 700; font-size: calc(1.05 * var(--u)); line-height: 1.35; text-shadow: 0 0 8px rgba(0, 0, 0, 0.95); -webkit-text-stroke: max(0.25px, calc(0.025 * var(--u))) #000; }
+        @media (hover: none) and (pointer: coarse) { .touch-hint { display: block; } }
+        #hologram-success-galeria { min-height: calc(var(--win-h) - 3px - 6 * var(--g) * var(--u)); }
+        #galeria-lock-status { font-size: calc(1.5 * var(--u)) !important; margin-top: calc(1.5 * var(--g) * var(--u)) !important; }
+
+        /* Dos columnas en ventanas anchas y bajas (p. ej. celular en horizontal) */
+        #fase-bienvenida-container.cols-2 .acertijo-poema { column-count: 2; column-gap: calc(2 * var(--u)); text-align: left; }
+        /* (el script del juego fija style.display = 'block': por eso aquí va !important, pero nunca sobre un contenedor oculto) */
+        #fase-acertijo-container.cols-2:not([style*="display: none"]) { display: grid !important; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: calc(2 * var(--g) * var(--u)); align-items: start; }
+        #fase-acertijo-container.cols-2 .titulo-oculto { grid-column: 1 / -1; }
+        #fase-acertijo-container.cols-2 .acertijo-poema { grid-column: 1; margin-bottom: 0; }
+        #fase-acertijo-container.cols-2 #puzzle-content-area { grid-column: 2; }
+        #fase-reto-galeria.cols-2:not([style*="display: none"]) { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: calc(1.5 * var(--g) * var(--u)); align-items: start; }
+        #fase-reto-galeria.cols-2 .titulo-galeria, #fase-reto-galeria.cols-2 .texto-galeria { grid-column: 1 / -1; }
+        #fase-reto-galeria.cols-2 .touch-hint { grid-column: 2; }
+        #fase-reto-galeria.cols-2 .numbers-grid { grid-column: 1; grid-row: 3 / span 3; margin-top: 0; }
+        #fase-reto-galeria.cols-2 .words-rows-container { grid-column: 2; }
+        #fase-reto-galeria.cols-2 .phrase-drop-container { grid-column: 2; margin-top: 0; }
     </style>
 </head>
 <body>
@@ -1020,6 +1235,7 @@
                     </div>
                     <p style="color: #38bdf8; font-family: monospace; font-size: clamp(1.2rem, 2.5vw, 1.7rem); font-weight: bold; margin-top: 1.2rem; text-shadow: 0 0 15px #38bdf8; -webkit-text-stroke: 0.5px #000000;" id="locks-status-text">SISTEMA PARCIALMENTE DESBLOQUEADO...</p>
                 </div>
+                <div class="fit-end" aria-hidden="true"></div>
             </div>
         </div>
     </div>
@@ -1040,6 +1256,7 @@
                         <div class="word-row" id="words-row-1"></div>
                         <div class="word-row" id="words-row-2"></div>
                     </div>
+                    <p class="touch-hint">Toca una palabra descifrada y después toca el recuadro donde quieras colocarla.</p>
                     <div class="phrase-drop-container" id="phrase-drop-zone"></div>
                 </div>
 
@@ -1052,6 +1269,7 @@
                         ¡BIENVENIDO NAVEGANTE A LA GALERÍA AUDIOVISUAL DEL ECOSISTEMA QUIMERA!
                     </p>
                 </div>
+                <div class="fit-end" aria-hidden="true"></div>
             </div>
         </div>
     </div>
@@ -1074,6 +1292,8 @@
         <h1 data-text="QUIMERA"><a href="#" id="quimera-link"><span class="quimera-letter char-q">Q</span><span class="quimera-letter char-u">U</span><span class="quimera-letter char-i">I</span><span class="quimera-letter char-m">M</span><span class="quimera-letter char-e">E</span><span class="quimera-letter char-r">R</span><span class="quimera-letter char-a">A</span></a></h1>
         <p data-text="Un ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.">Un ecosistema para el conocimiento, la formación y la práctica interdisciplinaria.</p>
     </header>
+
+    <div id="stage-slot" aria-hidden="true"></div>
 
     <main class="container">
         <a href="https://quimerac3.github.io/QuimeraC3-Q-01QE/" class="info-card card-1" data-text="QUIMERA">
@@ -1156,7 +1376,7 @@
         const IDLE_THRESHOLD_MS = 1200;
         const SPAWN_INTERVAL_MS = 900;
         const MAX_MINIATURES = 28;
-        const MINI_SIZE = 70;
+        const MINI_SIZE = Math.round(Math.max(40, Math.min(70, 70 * Math.min(window.innerWidth, window.innerHeight * 1.6) / 1000)));
 
         const idleLayer = document.getElementById('idle-miniatures-layer');
         let miniatures = [];
@@ -1719,6 +1939,7 @@
                     matrixCanvas.style.opacity = '1';
                     overlay.style.opacity = '0';
                     setTimeout(() => {
+                        if (window.refitVisibleModals) window.refitVisibleModals(true);
                         document.getElementById('modal-principal').classList.add('tv-turn-on');
                     }, 800);
                 }, 1000);
@@ -1893,6 +2114,7 @@
         let galleryTypeTimer = null;
 
         function hideBackgroundEcosystemElementsPermanently() {
+            document.documentElement.classList.add('stage-frozen');
             document.querySelectorAll('.ecosistema-title, header h1, header p, .container, #bg-layer, #bg-top-layer, #hotspot-box, .top-bar, #main-footer, #cursor-light-glow').forEach(el => {
                 el.classList.remove('active-laser', 'revealed', 'hologram-mode', 'glitch-slice-active', 'card-hologram-glow', 'heartbeat-active');
                 el.style.transition = 'none';
@@ -2093,6 +2315,7 @@
                     matrixCanvas.style.opacity = '1';
                     overlay.style.opacity = '0';
                     setTimeout(() => {
+                        if (window.refitVisibleModals) window.refitVisibleModals(true);
                         document.getElementById('modal-galeria').classList.add('tv-turn-on');
                         // ⬆ Mostramos el enlace "REGRESAR AL ECOSISTEMA" cuando el modal es visible
                         const returnLink = document.getElementById('return-to-ecosystem-link');
@@ -2243,6 +2466,7 @@
             const ecoLetters = splitIntoLetterSpans(ecoEl, 'entrance-letter');
             const quimeraLet = Array.from(quimeraEl.querySelectorAll('.quimera-letter'));
             const paraWords = splitIntoWordSpans(paraEl);
+            if (window.fitStage) window.fitStage();
             if (reducedMotion) {
                 ecoLetters.forEach(l => { l.style.opacity = '1'; });
                 quimeraLet.forEach(l => { l.style.opacity = '1'; });
@@ -2371,6 +2595,409 @@
                 });
             });
         });
+
+        /* ═══════════════════════════════════════════════════════════════════════
+           ADAPTACIÓN A CUALQUIER PANTALLA (JS)
+           · setAppHeight : alto realmente visible (navegadores móviles sin soporte de dvh).
+           · placeStage   : en vertical (celulares/tablets) coloca imagen + zona activa donde la composición la dejó.
+           · fitStage     : en vertical, reduce --f si el encabezado, las tarjetas o el pie no cupieran.
+           · fitModal     : mide cada modal/submodal y reduce el texto (o lo reparte en dos columnas en
+                            pantallas anchas) hasta que se vea completo, sin desplazamiento.
+           ═══════════════════════════════════════════════════════════════════════ */
+        (function adaptiveLayer() {
+            'use strict';
+            const rootEl = document.documentElement;
+            const supportsDvh = !!(window.CSS && CSS.supports && CSS.supports('height', '100dvh'));
+            const portraitMQ = window.matchMedia('(max-aspect-ratio: 9/10)');
+            const minU = () => (Math.min(window.innerWidth, window.innerHeight) < 340 ? 7.5 : 8);   // piso de la unidad «u» del modal (px)
+            const REF_U = 16;                                                                         // «u» de diseño (1 rem a 1600×900)
+            const overPrincipal = document.getElementById('modal-principal');
+            const overGaleria = document.getElementById('modal-galeria');
+
+            function setAppHeight() {
+                if (supportsDvh) { rootEl.style.removeProperty('--app-h'); return; }
+                rootEl.style.setProperty('--app-h', window.innerHeight + 'px');
+            }
+
+            /* Los textos de la barra y del pie se escriben en la animación de entrada; se adelantan (siguen ocultos por el
+               efecto láser) para que la composición vertical no cambie de altura a media entrada. */
+            (function prefillTexts() {
+                const brand = document.getElementById('brand-logo');
+                if (brand && !brand.textContent.trim() && brand.dataset.text) brand.textContent = brand.dataset.text;
+                const ft = document.getElementById('footer-text');
+                if (ft && !ft.textContent.trim() && ft.dataset.text) ft.textContent = ft.dataset.text.replace('2026', new Date().getFullYear());
+            })();
+
+            /* ── Escenario ───────────────────────────────────────────────────── */
+            function placeStage() {
+                const props = ['--st-x', '--st-y', '--st-w', '--st-h'];
+                if (rootEl.classList.contains('stage-frozen')) return;      // ya se muestra el portal/modal: no se mueve
+                const slot = document.getElementById('stage-slot');
+                if (!portraitMQ.matches || !slot) { props.forEach((p) => rootEl.style.removeProperty(p)); return; }
+                const r = slot.getBoundingClientRect();
+                if (r.width < 1 || r.height < 1) return;
+                rootEl.style.setProperty('--st-x', r.left.toFixed(2) + 'px');
+                rootEl.style.setProperty('--st-y', r.top.toFixed(2) + 'px');
+                rootEl.style.setProperty('--st-w', r.width.toFixed(2) + 'px');
+                rootEl.style.setProperty('--st-h', r.height.toFixed(2) + 'px');
+            }
+
+            /* Los textos de las tarjetas caben (o no) en un renglón según la tipografía del equipo. Se calcula UNA vez cómo se
+               verían a 1600×900 con la tipografía real y esa decisión se conserva igual en cualquier escala (si a 1600×900
+               cabe en un renglón, aquí también; si ocupa dos, se reservan dos), para que el marco de cada tarjeta coincida
+               siempre con la etiqueta pintada en la imagen. (Solo cuenta en horizontal; en vertical las tarjetas fluyen.) */
+            const CARD_REF = { 1: { w: 240, px: 12.8 }, 2: { w: 224, px: 12.8 }, 3: { w: 192, px: 11.2 }, 4: { w: 232, px: 12.8 }, 5: { w: 280, px: 12.8 } };
+            function classifyCards() {
+                try {
+                    document.querySelectorAll('.info-card').forEach((card) => {
+                        const m = /card-(\d)/.exec(card.className);
+                        const ref = m && CARD_REF[m[1]];
+                        if (!ref) return;
+                        [['h2', 25.6], ['p', 20]].forEach((pair) => {
+                            const el = card.querySelector(pair[0]);
+                            if (!el) return;
+                            const cs = getComputedStyle(el);
+                            const probe = document.createElement('span');
+                            probe.textContent = el.textContent;
+                            probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-style:' + cs.fontStyle + ';font-weight:' + cs.fontWeight + ';font-family:' + cs.fontFamily + ';font-size:' + pair[1] + 'px;letter-spacing:' + cs.letterSpacing + ';text-transform:' + cs.textTransform + ';font-variant:' + cs.fontVariant;
+                            document.body.appendChild(probe);
+                            const w = probe.getBoundingClientRect().width;
+                            probe.remove();
+                            const avail = ref.w - 2 * ref.px - 2;      // ancho útil del texto de esa tarjeta a 1600×900
+                            el.classList.toggle('nw', w <= avail);
+                            el.classList.toggle('l2', w > avail);
+                        });
+                    });
+                } catch (err) { console.error('[Quimera] classifyCards error:', err); }
+            }
+
+            /* Reserva para el pie (solo horizontal): ver --foot-h en la hoja de estilos. Se repite hasta que el alto del pie se estabiliza. */
+            function reserveFooter() {
+                const footer = document.getElementById('main-footer');
+                if (!footer) return;
+                let fh = 0;
+                for (let i = 0; i < 6; i++) {
+                    rootEl.style.setProperty('--foot-h', fh.toFixed(2) + 'px');
+                    const h = footer.offsetHeight;
+                    if (Math.abs(h - fh) < 0.4) break;
+                    fh = h;
+                }
+                // Alto de la barra superior: en pantallas muy bajitas sus botones (con letra mínima legible) llegan más abajo que
+                // a 1600×900; el título «ECOSISTEMA» baja lo justo para no encimarse con ellos.
+                const bar = document.querySelector('.top-bar');
+                if (bar) rootEl.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+            }
+            function markBars() {
+                const bg = document.getElementById('bg-layer');
+                if (!bg) return;
+                const full = Math.abs(bg.offsetWidth - window.innerWidth) < 1.5 && Math.abs(bg.offsetHeight - document.body.clientHeight) < 1.5;
+                rootEl.classList.toggle('no-bars', full);
+            }
+
+            /* La tarjeta VISIÓN está pegada al pie de la imagen: si su texto (al pasar el cursor) quedara debajo de la franja del pie,
+               solo entonces sube lo necesario. En reposo nada cambia: su marco sigue exactamente sobre la etiqueta de la imagen. */
+            function updateCardLift() {
+                try {
+                    const c3 = document.querySelector('.card-3');
+                    const footer = document.getElementById('main-footer');
+                    const cont = document.querySelector('main.container');
+                    if (!c3 || !footer || !cont || portraitMQ.matches) { rootEl.style.removeProperty('--c3-lift'); return; }
+                    const k = cont.getBoundingClientRect().width / 1600;
+                    const h = c3.offsetHeight;
+                    const restBottom = cont.getBoundingClientRect().top + c3.offsetTop + 0.55 * h + h;     // borde inferior en reposo
+                    const textBottom = restBottom - 6 * k - 4.2 * k;                                      // última línea de texto al pasar el cursor
+                    const footerTop = footer.getBoundingClientRect().top;
+                    const lift = Math.max(0, Math.ceil(textBottom - (footerTop - 2)));
+                    if (lift > 0) rootEl.style.setProperty('--c3-lift', lift + 'px'); else rootEl.style.removeProperty('--c3-lift');
+                } catch (err) { console.error('[Quimera] updateCardLift error:', err); }
+            }
+
+            function fitStage() {
+                try {
+                    if (rootEl.classList.contains('stage-frozen')) return;    // el portal/modal ya se está mostrando: la escena no se mueve
+                    rootEl.classList.remove('stage-scroll');
+                    rootEl.style.setProperty('--f', '1');
+                    if (!portraitMQ.matches) { reserveFooter(); placeStage(); markBars(); updateCardLift(); return; }
+                    rootEl.style.removeProperty('--foot-h');
+                    rootEl.style.removeProperty('--bar-h');
+                    rootEl.classList.remove('no-bars');
+                    const header = document.querySelector('header');
+                    const topbar = document.querySelector('.top-bar');
+                    const slot = document.getElementById('stage-slot');
+                    const main = document.querySelector('main.container');
+                    const footer = document.getElementById('main-footer');
+                    if (!header || !slot) return;
+                    // Alturas de diseño (offsetHeight no cambia con las animaciones de transformación)
+                    const headerOver = () => {
+                        let h = 0, n = 0;
+                        for (const el of header.children) { if (getComputedStyle(el).display === 'none') continue; h += el.offsetHeight; n++; }
+                        const cs = getComputedStyle(header);
+                        h += Math.max(0, n - 1) * (parseFloat(cs.rowGap) || 0) + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+                        return h - header.clientHeight;
+                    };
+                    const fixedOver = () => (topbar ? topbar.offsetHeight : 0) + slot.offsetHeight + (main ? main.offsetHeight : 0) + (footer ? footer.offsetHeight : 0) - document.body.clientHeight;
+                    const overflows = () => headerOver() > 1 || fixedOver() > 1;
+                    let f = 1, guard = 0;
+                    while (overflows() && guard++ < 28) {
+                        f *= 0.95;
+                        if (f < 0.4) {
+                            f = 0.4;
+                            rootEl.style.setProperty('--f', f.toFixed(3));
+                            if (overflows()) rootEl.classList.add('stage-scroll');
+                            break;
+                        }
+                        rootEl.style.setProperty('--f', f.toFixed(3));
+                    }
+                    placeStage();
+                } catch (err) { console.error('[Quimera] fitStage error:', err); }
+            }
+
+            /* ── Enlace «REGRESAR AL ECOSISTEMA»: si quedara encima de la ventana del reto, ésta baja ── */
+            function placeReturnLink() {
+                try {
+                    const link = document.getElementById('return-to-ecosystem-link');
+                    const win = overGaleria && overGaleria.querySelector('.contenido-modal-galeria');
+                    if (!overGaleria || !link || !win) return;
+                    overGaleria.style.removeProperty('--ov-top');
+                    const topBase = parseFloat(getComputedStyle(overGaleria).paddingTop) || 0;
+                    const winW = parseFloat(getComputedStyle(win).width) || 0;
+                    const winLeft = (window.innerWidth - winW) / 2;
+                    const lr = link.getBoundingClientRect();
+                    if (lr.right + 8 > winLeft && lr.bottom + 4 > topBase) overGaleria.style.setProperty('--ov-top', Math.ceil(lr.bottom + 8) + 'px');
+                } catch (err) { console.error('[Quimera] placeReturnLink error:', err); }
+            }
+
+            /* ── Modales ─────────────────────────────────────────────────────── */
+            const PHASE_IDS = ['fase-bienvenida-container', 'fase-acertijo-container', 'fase-reto-galeria'];
+            const modalState = new WeakMap();
+
+            const overflowOf = (wrap) => {
+                const end = wrap.querySelector('.fit-end');
+                const pb = parseFloat(getComputedStyle(wrap).paddingBottom) || 0;
+                const endY = end ? end.offsetTop : (wrap.scrollHeight - pb);
+                return endY + pb - wrap.clientHeight;      // > 0 → el contenido no cabe
+            };
+            const FITS = 1.5;                               // tolerancia de redondeo (px) — queda dentro del relleno inferior
+
+            function visiblePhase(wrap) {
+                for (const id of PHASE_IDS) {
+                    const el = wrap.querySelector('#' + id);
+                    if (el && getComputedStyle(el).display !== 'none') return el;
+                }
+                return null;
+            }
+            function screenSig(wrap) {
+                let vis = '';
+                for (const c of wrap.children) { if (c.id && getComputedStyle(c).display !== 'none') vis += c.id + ','; }
+                const t = wrap.querySelector('#acertijo-titulo');
+                return vis + '|' + (t && vis.indexOf('fase-acertijo') >= 0 ? t.textContent : '') + '|' + window.innerWidth + 'x' + window.innerHeight;
+            }
+
+            function fitModal(win, force) {
+                try {
+                    if (!win || getComputedStyle(win).display === 'none') return;
+                    const wrap = win.querySelector('.modal-scroll-wrapper');
+                    if (!wrap) return;
+                    wrap.classList.add('fitting');          // sin transiciones mientras se mide
+                    if (win === overGaleria) placeReturnLink();
+                    const phase = visiblePhase(wrap);
+                    const sig = screenSig(wrap);
+                    const prev = modalState.get(wrap);
+                    const sameScreen = !force && prev && prev.sig === sig;
+                    wrap.style.setProperty('--fit', '1');
+                    wrap.style.setProperty('--lz', '1');
+                    wrap.style.setProperty('--cp', '1');
+                    wrap.classList.remove('must-scroll', 'fit-ok');
+                    ['fase-bienvenida-container', 'fase-acertijo-container', 'fase-reto-galeria'].forEach((id) => { const e = wrap.querySelector('#' + id); if (e) e.classList.remove('cols-2'); });
+                    const base = parseFloat(getComputedStyle(wrap).fontSize) || REF_U;     // «u» con --fit = 1
+                    const ref = Math.max(base, REF_U);                                      // máximo: el diseño original (16 px) o, en pantallas grandes, su versión escalada
+                    const minFit = Math.min(1, minU() / base);
+                    let maxFit = ref / base;
+                    if (sameScreen) maxFit = Math.max(minFit, Math.min(maxFit, prev.fit));  // dentro de una misma pantalla el texto solo se reduce (no «respira»)
+                    const canCols = !!phase;
+                    const apply = (fit, cols) => {
+                        const u = base * fit;
+                        wrap.style.setProperty('--fit', fit.toFixed(4));
+                        wrap.style.setProperty('--lz', Math.max(0.35, u / REF_U).toFixed(3));
+                        wrap.style.setProperty('--cp', Math.max(0, Math.min(1, (u - 9) / 7)).toFixed(3));
+                        if (phase && canCols) phase.classList.toggle('cols-2', !!cols);
+                    };
+                    const fits = () => overflowOf(wrap) <= FITS;
+                    const solve = (cols) => {
+                        apply(maxFit, cols);
+                        if (fits()) return { fit: maxFit, ok: true, cols };
+                        apply(minFit, cols);
+                        if (!fits()) return { fit: minFit, ok: false, cols, o: overflowOf(wrap) };
+                        let lo = minFit, hi = maxFit;
+                        for (let i = 0; i < 11; i++) {
+                            const mid = (lo + hi) / 2;
+                            apply(mid, cols);
+                            if (fits()) lo = mid; else hi = mid;
+                        }
+                        return { fit: lo, ok: true, cols };
+                    };
+                    let best = solve(false);
+                    // Dos columnas solo cuando una sola obligaría a una letra chica (celulares en horizontal, ventanas bajas)
+                    if (canCols && wrap.clientWidth >= 440 && (!best.ok || best.fit * base < 0.66 * ref)) {
+                        const two = solve(true);
+                        if (two.ok && (!best.ok || two.fit > best.fit * 1.1)) best = two;
+                        else if (!two.ok && !best.ok && two.o < best.o) best = two;
+                    }
+                    apply(best.fit, best.cols);
+                    const ok = fits();
+                    wrap.classList.toggle('must-scroll', !ok);
+                    wrap.classList.toggle('fit-ok', ok);
+                    wrap.scrollTop = 0;
+                    void wrap.offsetHeight;                 // se fijan los tamaños finales antes de reactivar las transiciones
+                    wrap.classList.remove('fitting');
+                    modalState.set(wrap, { sig, fit: best.fit, cols: best.cols });
+                    watchGrowth();
+                } catch (err) {
+                    console.error('[Quimera] fitModal error:', err);
+                    const w = win && win.querySelector('.modal-scroll-wrapper');
+                    if (w) w.classList.remove('fitting');
+                }
+            }
+
+            function refitModals(force) {
+                fitModal(overPrincipal, force);
+                fitModal(overGaleria, force);
+                if (moPrincipal) moPrincipal.takeRecords();
+                if (moGaleria) moGaleria.takeRecords();
+            }
+
+            /* Red de seguridad: si algo hace crecer el contenido después de ajustarlo y ya no cabe, se reajusta de inmediato. */
+            const growthRO = window.ResizeObserver ? new ResizeObserver(() => {
+                [overPrincipal, overGaleria].forEach((w) => {
+                    if (!w || getComputedStyle(w).display === 'none') return;
+                    const wr = w.querySelector('.modal-scroll-wrapper');
+                    if (!wr || wr.classList.contains('fitting') || wr.classList.contains('must-scroll')) return;
+                    wr.classList.add('fitting');
+                    const grew = overflowOf(wr) > FITS;
+                    wr.classList.remove('fitting');
+                    if (grew) fitModal(w);
+                });
+            }) : null;
+            let roWired = false;
+            function watchGrowth() {
+                if (!growthRO || roWired) return;
+                roWired = true;
+                [overPrincipal, overGaleria].forEach((w) => {
+                    const wr = w && w.querySelector('.modal-scroll-wrapper');
+                    if (!wr) return;
+                    growthRO.observe(wr);
+                    for (const c of wr.children) growthRO.observe(c);
+                });
+            }
+
+            /* El contenido de cada modal cambia (fases, candados, palabras): se reajusta antes de que el navegador dibuje */
+            function watchContent(win) {
+                const wrap = win && win.querySelector('.modal-scroll-wrapper');
+                if (!wrap || !window.MutationObserver) return null;
+                let busy = false;
+                const mo = new MutationObserver((records) => {
+                    if (busy) return;
+                    const relevant = records.some((r) => {
+                        const t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+                        if (!t || t === wrap) return false;
+                        if (t.closest && t.closest('.glyph-box, .target-box')) return false;    // texto aleatorio del criptex: no cambia el tamaño
+                        return true;
+                    });
+                    if (!relevant) return;
+                    busy = true;
+                    try { fitModal(win); } finally { mo.takeRecords(); busy = false; }
+                });
+                mo.observe(wrap, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['style'] });
+                return mo;
+            }
+            const moPrincipal = watchContent(overPrincipal);
+            const moGaleria = watchContent(overGaleria);
+
+            /* ── Cambios de ventana / orientación ───────────────────────────── */
+            let viewportTimer = null;
+            function onViewportChange() {
+                setAppHeight();
+                fitStage();
+                refitModals(true);
+                clearTimeout(viewportTimer);
+                viewportTimer = setTimeout(() => { setAppHeight(); fitStage(); refitModals(true); }, 220);
+            }
+            window.addEventListener('resize', onViewportChange);
+            window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 120));
+
+            /* Nada debe desplazar la página (p. ej. el foco o la búsqueda del navegador) */
+            function resetStageScroll() {
+                if (rootEl.classList.contains('stage-scroll')) return;
+                if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+            }
+            window.addEventListener('scroll', resetStageScroll, { passive: true });
+
+            /* Si el dispositivo no admite pantalla completa (p. ej. iPhone), se oculta el botón */
+            (function hideFullscreenIfUnsupported() {
+                const supported = !!(rootEl.requestFullscreen || rootEl.webkitRequestFullscreen || rootEl.msRequestFullscreen);
+                const btn = document.getElementById('fullscreen-toggle');
+                if (!supported && btn && btn.parentElement) btn.parentElement.style.display = 'none';
+            })();
+
+            /* En la composición vertical, cualquier cambio de tamaño de lo que rodea a la imagen reacomoda el conjunto */
+            if (window.ResizeObserver) {
+                let queued = false;
+                const ro = new ResizeObserver(() => {
+                    if (queued) return;
+                    queued = true;
+                    requestAnimationFrame(() => { queued = false; fitStage(); });
+                });
+                ['.top-bar', '#main-footer', 'main.container', '.ecosistema-title', 'header h1', 'header p'].forEach((s) => { const e = document.querySelector(s); if (e) ro.observe(e); });
+            }
+
+            /* ── Palabras del reto en pantallas táctiles: toque en la palabra y toque en su lugar (arrastrar no siempre funciona) ── */
+            (function tapToPlace() {
+                const rows = document.querySelector('.words-rows-container');
+                const zone = document.getElementById('phrase-drop-zone');
+                if (!rows || !zone || typeof renderWordsRows !== 'function' || typeof assignWordToSlot !== 'function') return;
+                let lastPointer = 'mouse';
+                let selected = null;
+                document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
+                const mark = () => {
+                    const box = selected ? document.getElementById('word-box-' + selected) : null;
+                    if (!box || !box.classList.contains('decrypted')) selected = null;
+                    document.querySelectorAll('.word-box').forEach((b) => b.classList.toggle('tap-selected', !!selected && b.id === 'word-box-' + selected));
+                };
+                rows.addEventListener('click', (e) => {
+                    if (lastPointer === 'mouse') return;
+                    const box = e.target.closest('.word-box.decrypted');
+                    if (!box) return;
+                    const id = box.id.replace('word-box-', '');
+                    selected = selected === id ? null : id;
+                    mark();
+                });
+                zone.addEventListener('click', (e) => {
+                    if (lastPointer === 'mouse' || !selected) return;
+                    const slot = e.target.closest('.phrase-slot');
+                    if (!slot) return;
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const id = selected;
+                    selected = null;
+                    assignWordToSlot(id, parseInt(slot.dataset.slot, 10));
+                    mark();
+                }, true);
+                const original = renderWordsRows;
+                window.renderWordsRows = function () { original(); mark(); };
+            })();
+
+            /* Disponibles para el resto del script */
+            window.fitStage = fitStage;
+            window.fitModal = fitModal;
+            window.refitVisibleModals = refitModals;
+
+            setAppHeight();
+            classifyCards();
+            fitStage();
+            refitModals(true);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { classifyCards(); fitStage(); refitModals(true); });
+            window.addEventListener('load', () => { fitStage(); refitModals(true); });
+        })();
     </script>
 </body>
 </html>
