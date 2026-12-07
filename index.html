@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quimera &bull; Ecosistema Científico, Académico y Profesional</title>
     <link rel="icon" type="image/webp" href="Quimera_icon.webp">
+    <!-- Motor de fluidez: las imágenes del fondo llegan antes y las páginas destino se precargan -->
+    <link rel="preload" as="image" href="Quimera_Ecosistema.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="QuimeraC3-Q1.webp" fetchpriority="high">
+    <link rel="preconnect" href="https://quimerac3.github.io" crossorigin>
+    <script type="speculationrules">{"prefetch":[{"source":"list","urls":["https://quimerac3.github.io/QuimeraC3-Q-01QE/","https://quimerac3.github.io/QuimeraC3-Q-02M/","https://quimerac3.github.io/QuimeraC3-Q-03V/","https://quimerac3.github.io/QuimeraC3-Q-04P/","https://quimerac3.github.io/QuimeraC3-Q-05D/","https://quimerac3.github.io/QuimeraC3-GAAV/","https://quimerac3.github.io/QuimeraC3-Q-MDQ/"],"eagerness":"moderate"}]}</script>
     <style>
         :root {
             --text-main: #0f172a;
@@ -1169,13 +1174,49 @@
         #fase-reto-galeria.cols-2 .numbers-grid { grid-column: 1; grid-row: 3 / span 3; margin-top: 0; }
         #fase-reto-galeria.cols-2 .words-rows-container { grid-column: 2; }
         #fase-reto-galeria.cols-2 .phrase-drop-container { grid-column: 2; margin-top: 0; }
+
+        /* ═══════════════════════════════════════════════════════════════════════
+           MOTOR DE FLUIDEZ (rendimiento): mismos efectos, ejecutados por la GPU
+           · Luz del cursor: capa de 800 px que se desplaza con transform (antes: degradado
+             de pantalla completa recalculado en cada movimiento del ratón).
+           · Pipeta: se mueve con transform en lugar de left/top (sin recálculo de diseño).
+           · Brillo holográfico: sombra fija + pulso de brillo (filter) en el compositor,
+             en lugar de repintar text-shadow 60 veces por segundo.
+           · Destello de tarjetas: capa ::after que solo cambia su opacidad.
+           · Fondos: sin background-attachment: fixed (obligaba a repintar).
+           · html.perf-lite: modo ligero automático para equipos modestos.
+           · html.is-hidden: pausa todas las animaciones cuando la pestaña no está visible.
+           ═══════════════════════════════════════════════════════════════════════ */
+        .cursor-light-glow { width: 800px; height: 800px; left: -400px; top: -400px; background: radial-gradient(circle 400px at 50% 50%, rgba(56, 189, 248, 0.18), rgba(200, 139, 50, 0.1) 45%, transparent 80%); transform: translate3d(50vw, 50vh, 0); will-change: transform, opacity; contain: strict; }
+        #pipette-cursor { will-change: transform, opacity; }
+        #bg-layer, #bg-top-layer { background-attachment: scroll !important; }
+        #bg-top-layer, #bg-layer, #matrix-canvas { will-change: opacity; }
+        .hologram-mode {
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.85), 0 0 26px rgba(56, 189, 248, 0.45), 0 0 40px rgba(200, 139, 50, 0.3), 3px 3px 8px rgba(0, 0, 0, 0.8) !important;
+            animation: hologramNeonPulse 3s ease-in-out infinite alternate !important; will-change: filter;
+        }
+        @keyframes hologramNeonPulse { from { filter: brightness(0.9) saturate(0.95); } to { filter: brightness(1.25) saturate(1.15); } }
+        .card-hologram-glow { animation: none !important; box-shadow: 0 0 12px rgba(56, 189, 248, 0.4), 0 0 25px rgba(200, 139, 50, 0.2), var(--shadow); }
+        .card-hologram-glow::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; border: 1px solid rgba(56, 189, 248, 0.9); box-shadow: 0 0 18px rgba(56, 189, 248, 0.6); opacity: 0; animation: cardGlowPulse 4s ease-in-out infinite; will-change: opacity; }
+        @keyframes cardGlowPulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        .idle-mini { contain: layout paint; }
+        html.is-hidden *, html.is-hidden *::before, html.is-hidden *::after { animation-play-state: paused !important; }
+        html.perf-lite .top-bar, html.perf-lite .info-card, html.perf-lite #audio-toggle, html.perf-lite #fullscreen-toggle, html.perf-lite .return-to-ecosystem { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+        html.perf-lite .hologram-mode { animation: none !important; will-change: auto; }
+        html.perf-lite .card-hologram-glow::after { animation-duration: 6s; }
+        html.perf-lite .idle-mini { filter: drop-shadow(0 0 8px rgba(200, 139, 50, 0.45)); }
+        html.perf-lite .crt-scanlines { opacity: 0.4; }
+        @media (prefers-reduced-motion: reduce) {
+            .hologram-mode, .card-hologram-glow::after { animation: none !important; }
+            #bg-top-layer.heartbeat-active { animation: none !important; }
+        }
     </style>
 </head>
 <body>
 
     <div class="crt-scanlines"></div>
 
-    <audio id="bg-music" src="Tango_Futuro_(Lado_B).mp3" loop preload="auto"></audio>
+    <audio id="bg-music" src="Tango_Futuro_(Lado_B).mp3" loop preload="metadata"></audio>
     <canvas id="matrix-canvas"></canvas>
     <div id="gallery-white-fade"></div>
 
@@ -1323,6 +1364,40 @@
     </footer>
 
     <script>
+        /* ═══════════════════════════════════════════════════════════════════════
+           MOTOR DE FLUIDEZ
+           · Sonda de rendimiento: mide los cuadros por segundo reales y activa el modo ligero
+             (html.perf-lite) si el equipo no sostiene la animación con soltura.
+           · Pausa: cuando la pestaña se oculta se detienen animaciones y bucles.
+           · Precarga al pasar el cursor o tocar un enlace (navegación casi instantánea).
+           ═══════════════════════════════════════════════════════════════════════ */
+        const PERF = { lite: false, hidden: document.hidden, fps: 60 };
+        (function perfEngine() {
+            const root = document.documentElement;
+            const lowSpec = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.connection && navigator.connection.saveData);
+            const setLite = (v) => { PERF.lite = v; root.classList.toggle('perf-lite', v); };
+            if (lowSpec) setLite(true);
+            document.addEventListener('visibilitychange', () => { PERF.hidden = document.hidden; root.classList.toggle('is-hidden', document.hidden); });
+            /* sonda: 2.5 s tras la carga, con margen para la entrada animada */
+            window.addEventListener('load', () => setTimeout(() => {
+                let frames = 0, t0 = performance.now(), slow = 0, last = t0;
+                const probe = (now) => {
+                    frames++; if (now - last > 34) slow++; last = now;
+                    if (now - t0 < 2500) return requestAnimationFrame(probe);
+                    PERF.fps = frames * 1000 / (now - t0);
+                    if (!PERF.lite && (PERF.fps < 42 || slow > frames * 0.35)) setLite(true);
+                };
+                if (!document.hidden) requestAnimationFrame(probe);
+            }, 1800));
+            /* precarga de páginas destino al apuntar o tocar (complementa las speculation rules) */
+            const done = new Set();
+            const prefetch = (a) => {
+                const href = a && a.href; if (!href || done.has(href) || !/^https?:/.test(href) || href.split('#')[0] === location.href.split('#')[0]) return;
+                done.add(href); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
+            };
+            document.addEventListener('pointerover', (e) => prefetch(e.target.closest && e.target.closest('a[href]')), { passive: true });
+            document.addEventListener('touchstart', (e) => prefetch(e.target.closest && e.target.closest('a[href]')), { passive: true });
+        })();
         const ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q-MDQ/";
         const GALLERY_URL = "https://quimerac3.github.io/QuimeraC3-GAAV/";
         const RETURN_ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q/";
@@ -1330,7 +1405,7 @@
         const assetImages = [
             'QuimeraC3-Q3_Mini.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp'
         ];
-        assetImages.forEach(src => { const img = new Image(); img.src = src; });
+        [...new Set(assetImages)].forEach(src => { const img = new Image(); img.decoding = 'async'; img.src = src; });   // sin duplicados
 
         const matrixCanvas = document.getElementById('matrix-canvas');
         const matrixCtx = matrixCanvas.getContext('2d');
@@ -1341,31 +1416,44 @@
         const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         const alphabet = katakana + latin;
 
+        let glyphAtlas = null, matrixRaf = 0, matrixLast = 0, matrixCols = 0;
+        function buildGlyphAtlas() {
+            /* cada símbolo se dibuja una sola vez; después solo se copian píxeles (drawImage) */
+            glyphAtlas = document.createElement('canvas'); glyphAtlas.width = alphabet.length * fontSize; glyphAtlas.height = fontSize + 4;
+            const g = glyphAtlas.getContext('2d'); g.fillStyle = '#c88b32'; g.font = `${fontSize}px monospace`; g.textBaseline = 'bottom';
+            for (let i = 0; i < alphabet.length; i++) g.fillText(alphabet[i], i * fontSize, fontSize + 2);
+        }
         function initMatrix() {
             matrixCanvas.width = window.innerWidth;
             matrixCanvas.height = window.innerHeight;
-            const columns = Math.floor(matrixCanvas.width / fontSize);
-            drops = Array(columns).fill(1);
+            matrixCols = Math.floor(matrixCanvas.width / fontSize);
+            const step = PERF.lite ? 2 : 1;
+            drops = Array(matrixCols).fill(1).map((v, i) => (i % step ? -1e9 : v));
         }
         function drawMatrix() {
             matrixCtx.globalCompositeOperation = 'destination-out';
             matrixCtx.fillStyle = 'rgba(0, 0, 0, 0.08)';
             matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
             matrixCtx.globalCompositeOperation = 'source-over';
-            matrixCtx.fillStyle = '#c88b32';
-            matrixCtx.font = `${fontSize}px monospace`;
+            const H = matrixCanvas.height, gh = fontSize + 4;
             for (let i = 0; i < drops.length; i++) {
-                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-                const x = i * fontSize;
-                const y = drops[i] * fontSize;
-                matrixCtx.fillText(text, x, y);
-                if (y > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
+                if (drops[i] < 0) continue;
+                const k = (Math.random() * alphabet.length) | 0, y = drops[i] * fontSize;
+                matrixCtx.drawImage(glyphAtlas, k * fontSize, 0, fontSize, gh, i * fontSize, y - fontSize - 2, fontSize, gh);
+                if (y > H && Math.random() > 0.975) drops[i] = 0;
                 drops[i]++;
             }
         }
+        function matrixLoop(now) {
+            matrixRaf = requestAnimationFrame(matrixLoop);
+            if (PERF.hidden || matrixCanvas.style.opacity === '0') return;      // invisible: no se dibuja
+            if (now - matrixLast < 33) return;                                   // ~30 cuadros por segundo, como el original
+            matrixLast = now; drawMatrix();
+        }
         function startMatrix() {
+            if (!glyphAtlas) buildGlyphAtlas();
             initMatrix();
-            if (!matrixInterval) matrixInterval = setInterval(drawMatrix, 33);
+            if (!matrixRaf) matrixRaf = requestAnimationFrame(matrixLoop);
         }
         window.addEventListener('resize', initMatrix);
 
@@ -1625,7 +1713,7 @@
                     }
                     completed++;
                     if (completed === total && onComplete) {
-                        setTimeout(onComplete, 850);
+                        setTimeout(onComplete, 520);
                     }
                 }, delay);
             });
@@ -1645,13 +1733,17 @@
             setTimeout(idleTick, 100);
         }
 
+        let pointerFramePending = false;
+        const cursorGlowEl = document.getElementById('cursor-light-glow');
+        function applyPointerFrame() {
+            pointerFramePending = false;
+            if (cursorGlowEl) cursorGlowEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+            pipetteCursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -100%)`;
+        }
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-            pipetteCursor.style.left = e.clientX + 'px';
-            pipetteCursor.style.top = e.clientY + 'px';
-            document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-            document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+            if (!pointerFramePending) { pointerFramePending = true; requestAnimationFrame(applyPointerFrame); }
             resetIdle();
         }, { passive: true });
         document.addEventListener('click', resetIdle, { passive: true });
@@ -2520,29 +2612,21 @@
 
                 document.querySelector('.top-bar').style.opacity = '1';
 
+                const laserReveal = (el, delay) => new Promise((resolve) => setTimeout(() => {
+                    el.classList.add('active-laser');
+                    setTimeout(() => { el.classList.remove('active-laser'); el.classList.add('revealed', 'hologram-mode'); resolve(); }, 1200);
+                }, delay));
                 const brandLogo = document.getElementById('brand-logo');
                 brandLogo.textContent = brandLogo.dataset.text;
-                brandLogo.classList.add('active-laser');
-                await new Promise(r => setTimeout(r, 1200));
-                brandLogo.classList.remove('active-laser');
-                brandLogo.classList.add('revealed', 'hologram-mode');
-
-                const audioToggleBtn = document.getElementById('audio-toggle');
-                audioToggleBtn.classList.add('active-laser');
-                await new Promise(r => setTimeout(r, 1200));
-                audioToggleBtn.classList.remove('active-laser');
-                audioToggleBtn.classList.add('revealed', 'hologram-mode');
-
-                const fullscreenToggleBtn = document.getElementById('fullscreen-toggle');
-                fullscreenToggleBtn.classList.add('active-laser');
-                await new Promise(r => setTimeout(r, 1200));
-                fullscreenToggleBtn.classList.remove('active-laser');
-                fullscreenToggleBtn.classList.add('revealed', 'hologram-mode');
+                laserReveal(brandLogo, 0);
+                laserReveal(document.getElementById('audio-toggle'), 220);
+                laserReveal(document.getElementById('fullscreen-toggle'), 440);
+                await new Promise(r => setTimeout(r, 450));
 
                 document.querySelector('header').style.opacity = '1';
                 runPremiumTextEntrance();
 
-                setTimeout(async () => {
+                setTimeout(async () => {   /* el pie entra mientras termina el texto */
                     const mainFooter = document.getElementById('main-footer');
                     const footerText = document.getElementById('footer-text');
                     footerText.textContent = footerText.dataset.text.replace('2026', new Date().getFullYear());
@@ -2552,7 +2636,7 @@
                     mainFooter.classList.add('revealed', 'hologram-mode');
 
                     setTimeout(startIdleSystem, 500);
-                }, 1600);
+                }, 1100);
             }
             requestAnimationFrame(iniciarAnimaciones);
         }
@@ -2590,8 +2674,8 @@
                     overlay.style.backgroundColor = '#000000';
                     overlay.style.opacity = '1';
 
-                    setTimeout(() => { overlay.style.backgroundColor = '#ffffff'; }, 600);
-                    setTimeout(() => { window.location.href = targetUrl; }, 1200);
+                    setTimeout(() => { overlay.style.backgroundColor = '#ffffff'; }, 380);
+                    setTimeout(() => { window.location.href = targetUrl; }, 760);
                 });
             });
         });
