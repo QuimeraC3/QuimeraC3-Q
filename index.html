@@ -1404,6 +1404,17 @@
         const GALLERY_URL = "https://quimerac3.github.io/QuimeraC3-GAAV/";
         const RETURN_ECOSYSTEM_URL = "https://quimerac3.github.io/QuimeraC3-Q/";
 
+        /* 🜂 MARCA DE NAVEGANTE · al descifrar la frase final queda registrada en este navegador
+           (localStorage compartido por todo quimerac3.github.io). El portal principal la lee para mostrar
+           el «Acceso reservado a Navegantes» y la Galería 3D la reconoce al recibir al visitante. */
+        const NAVEGANTE_KEY = 'institutoQuimera.navegante.v1';
+        function marcarNavegante() {
+            try {
+                if (!localStorage.getItem(NAVEGANTE_KEY))
+                    localStorage.setItem(NAVEGANTE_KEY, JSON.stringify({ sieteCodigos: true, fecha: new Date().toISOString(), origen: 'ecosistema' }));
+            } catch (e) { /* almacenamiento no disponible (modo privado estricto): la experiencia continúa igual */ }
+        }
+
         const assetImages = [
             'QuimeraC3-Q3_Mini.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp', 'Quimera_Ecosistema.webp', 'QuimeraC3-Q1.webp', 'Quimera_Negro.webp', 'Quimera.webp', 'Belerofonte_Negro.webp', 'Belerofonte.webp', 'Pegaso_Negro.webp', 'Pegaso.webp', 'Quimeratrix.webp'
         ];
@@ -2333,6 +2344,7 @@
         }
 
         function triggerGaleriaSuccess() {
+            marcarNavegante();   // 🜂 los siete códigos quedan registrados antes de abrir el portal
             // ⬇ Ocultamos el enlace "REGRESAR AL ECOSISTEMA" al iniciar la transición
             const returnLink = document.getElementById('return-to-ecosystem-link');
             if (returnLink) {
