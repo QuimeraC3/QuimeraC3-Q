@@ -408,8 +408,8 @@
             text-align: center; pointer-events: auto;
             -webkit-text-stroke: 1px #000000;
             text-shadow: 0 0 8px rgba(56, 189, 248, 0.4), 4px 4px 10px rgba(0, 0, 0, 0.8);
-            background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(226, 232, 240, 0.85) 100%);
-            -webkit-background-clip: text; opacity: 0;
+            /* v15: sin degradado recortado al texto (dejaba letras fantasma grises detrás de la frase) */
+            background: none; opacity: 0;
         }
 
         .laser-burn-effect {
